@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { Box, Cpu, Gamepad2, Globe, ShieldCheck, Wand2 } from "lucide-react";
+import { SiteFooter } from "@/components/arc/SiteFooter";
 import { HeroSection55 } from "@/components/landing/HeroSection55";
 import { HeroStudioDock } from "@/components/landing/HeroStudioDock";
 import { Navbar } from "@/components/layout/Navbar";
@@ -199,26 +199,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-transparent">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-xs text-[#71717A] sm:px-6 pointer-events-auto">
-          <span>MeshForge — Open-source AI 3D Creation Studio</span>
-          <div className="flex items-center gap-5">
-            <Link href="/workspace" className="hover:text-white">
-              Workspace
-            </Link>
-            <Link href="/dashboard" className="hover:text-white">
-              Dashboard
-            </Link>
-            <Link href="/history" className="hover:text-white">
-              History
-            </Link>
-            <Link href="/docs" className="hover:text-white">
-              Docs
-            </Link>
-          </div>
-        </div>
-      </footer>
+      {/* FOOTER (Arc UI SiteFooter) */}
+      <SiteFooter className="pointer-events-auto" />
       </div>
     </div>
   );
