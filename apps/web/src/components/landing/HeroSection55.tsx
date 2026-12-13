@@ -22,13 +22,13 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
   const { setMode, setPreviewModel } = useWorkspaceStore();
 
   return (
-    <section className="relative flex min-h-[640px] lg:min-h-[720px] items-center overflow-hidden bg-transparent pointer-events-none">
+    <section className="relative flex items-center overflow-hidden bg-transparent pointer-events-none">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.62)_0%,transparent_72%)]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-20 sm:px-6 lg:py-28">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-12 pb-6 sm:px-6 sm:pt-14 sm:pb-8 lg:pt-16 lg:pb-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center pointer-events-auto">
           <h1 className="mx-auto w-full text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[82px] lg:leading-[1.03]">
             <span className="block">From imagination</span>
@@ -46,7 +46,7 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg"
+            className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg"
           >
             Write the prompt and upload images and we will convert that into 3D model
           </motion.p>
@@ -55,7 +55,7 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+            className="mt-6 flex flex-wrap items-center justify-center gap-3.5"
           >
             <LiquidButton
               size="sm"
