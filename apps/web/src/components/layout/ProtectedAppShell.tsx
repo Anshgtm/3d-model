@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { GenerationSocketBridge } from "@/components/providers/AppProviders";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function ProtectedAppShell({ children }: { children: ReactNode }) {
@@ -16,13 +14,13 @@ export function ProtectedAppShell({ children }: { children: ReactNode }) {
   const { isLoading, isAuthenticated, isError } = useAuth();
 
   useEffect(() => {
-    if (!isWorkspaceRoute && !isLoading && (isError || !isAuthenticated)) {
+    if (!isLoading && (isError || !isAuthenticated)) {
       const nextTarget = pathname ? `?next=${encodeURIComponent(pathname)}` : "";
       router.replace(`/login${nextTarget}`);
     }
-  }, [isWorkspaceRoute, isLoading, isError, isAuthenticated, pathname, router]);
+  }, [isLoading, isError, isAuthenticated, pathname, router]);
 
-  if (isLoading && !isWorkspaceRoute) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-[#101110]">
         <div className="h-14 border-b border-[#2B302B] px-6 flex items-center justify-between">
@@ -41,7 +39,7 @@ export function ProtectedAppShell({ children }: { children: ReactNode }) {
     );
   }
 
-  if (!isAuthenticated && !isWorkspaceRoute) {
+  if (!isAuthenticated) {
     return null;
   }
 
@@ -55,19 +53,6 @@ export function ProtectedAppShell({ children }: { children: ReactNode }) {
     >
       <GenerationSocketBridge enabled={isAuthenticated} />
       <Navbar variant="app" />
-      {!isAuthenticated && isWorkspaceRoute && !isLoading && (
-        <div className="shrink-0 border-b border-[#2B302B] bg-[#171917] px-4 py-1.5 text-xs text-[#92978F]">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
-            <span>
-              Guest Preview — Inspect sample GLBs and prepare prompts or images. Login with the
-              backend running to submit GPU jobs.
-            </span>
-            <Button asChild size="sm" variant="outline" className="h-7 text-xs">
-              <Link href="/login">Login</Link>
-            </Button>
-          </div>
-        </div>
-      )}
       <main className="flex-1 flex flex-col min-h-0">{children}</main>
     </div>
   );

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { LiquidButton } from "@/components/ui/liquid-button";
 import { MorphText } from "@/components/ui/morph-text";
 import { type SampleAsset } from "@/lib/sample-catalog";
@@ -19,6 +20,7 @@ export interface HeroSection55Props {
 export function HeroSection55({ activeSample }: HeroSection55Props) {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
+  const { isAuthenticated } = useAuth();
   const { setMode, setPreviewModel } = useWorkspaceStore();
 
   return (
@@ -70,7 +72,7 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
                     isSample: true,
                   });
                 }
-                router.push("/workspace");
+                router.push(isAuthenticated ? "/workspace" : "/login?next=%2Fworkspace");
               }}
             >
               <span>Initialize Studio</span>
@@ -83,6 +85,10 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
               textColor="#818cf8"
               borderColor="rgba(97,95,255,0.55)"
               onClick={() => {
+                if (!isAuthenticated) {
+                  router.push("/login?next=%2Fworkspace");
+                  return;
+                }
                 document.getElementById("studio-dock")?.scrollIntoView({ behavior: "smooth" });
               }}
             >

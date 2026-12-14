@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatedCounter } from "@/components/arc/AnimatedCounter";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { ModelViewer } from "@/components/viewer/ModelViewerCanvas";
 import { SAMPLE_GLB_ASSETS, type SampleAsset } from "@/lib/sample-catalog";
 import { useViewerStore } from "@/stores/viewer-store";
@@ -48,6 +49,7 @@ export function HeroStudioDock({
   onSelectSample: (sample: SampleAsset) => void;
 }) {
   const router = useRouter();
+  const { isAuthenticated } = useAuth();
   const { wireframe, autoRotate, setWireframe, setAutoRotate } = useViewerStore();
   const { setPreviewModel } = useWorkspaceStore();
 
@@ -57,7 +59,9 @@ export function HeroStudioDock({
       title: activeSample.title,
       isSample: true,
     });
-    router.push(`/workspace?sample=${activeSample.id}`);
+    router.push(
+      isAuthenticated ? `/workspace?sample=${activeSample.id}` : "/login?next=%2Fworkspace"
+    );
   };
 
   return (
