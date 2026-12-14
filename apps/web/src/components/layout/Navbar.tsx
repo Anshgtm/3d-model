@@ -88,7 +88,7 @@ export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app
       >
         Login
       </Link>
-      <LiquidButton size="sm" variant="dark" onClick={() => router.push("/workspace")}>
+      <LiquidButton size="sm" variant="dark" onClick={() => router.push("/login?next=%2Fworkspace")}>
         Get Started
       </LiquidButton>
     </>
