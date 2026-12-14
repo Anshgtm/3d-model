@@ -2,11 +2,14 @@
 
 ## Authentication
 
-All protected endpoints accept an `httpOnly` cookie (`meshforge_token`) or `Authorization: Bearer <token>` header.
+All protected endpoints accept an `httpOnly` cookie (`meshforge_token`) or `Authorization: Bearer <token>` header and verify the user against MongoDB on each request.
 
+- `GET /api/auth/providers` — returns enabled authentication providers (`{ providers: { local: true, google: boolean } }`)
+- `GET /api/auth/google?redirectTo=/dashboard` — initiates Passport Google OAuth 2.0 flow with signed `httpOnly` CSRF `state` cookie
+- `GET /api/auth/google/callback` — validates Google callback & OAuth `state`, creates/finds verified Google user, sets `meshforge_token` cookie, and redirects to `FRONTEND_URL`
 - `POST /api/auth/register` — `{ name, email, password }` → `201 { success: true, user }`
 - `POST /api/auth/login` — `{ email, password }` → `200 { success: true, user }`
-- `POST /api/auth/logout` — clears `meshforge_token` cookie
+- `POST /api/auth/logout` — clears auth and OAuth state cookies
 - `GET /api/auth/me` — returns authenticated user profile and remaining credits
 - `POST /api/auth/forgot-password` — issues reset token
 - `POST /api/auth/reset-password` — `{ token, password }`

@@ -4,8 +4,10 @@ import express, { type Express, type Request, type Response } from "express";
 import helmet from "helmet";
 import { pinoHttp } from "pino-http";
 import { isDatabaseConnected } from "./config/db.js";
-import { env } from "./config/env.js";
+import { getAllowedOrigins, env } from "./config/env.js";
 import { logger } from "./config/logger.js";
+import { configureGooglePassport, passport } from "./config/passport.js";
+import { csrfOriginProtection } from "./middleware/csrf.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { apiRateLimiter } from "./middleware/rateLimiter.js";
 import { authRouter } from "./routes/authRoutes.js";
@@ -18,6 +20,8 @@ import { uploadsRouter } from "./routes/uploadsRoutes.js";
 export function createApp(): Express {
   const app = express();
 
+  configureGooglePassport();
+
   app.set("trust proxy", 1);
   app.use(
     helmet({
@@ -26,13 +30,15 @@ export function createApp(): Express {
   );
   app.use(
     cors({
-      origin: env.CORS_ORIGIN.split(",").map((item) => item.trim()),
+      origin: getAllowedOrigins(env),
       credentials: true,
     })
   );
   app.use(express.json({ limit: "2mb" }));
   app.use(express.urlencoded({ extended: true }));
   app.use(cookieParser());
+  app.use(passport.initialize());
+  app.use("/api", csrfOriginProtection);
 
   if (env.NODE_ENV !== "test") {
     app.use(pinoHttp({ logger }));

@@ -1,24 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
 import { loginSchema, type LoginInput } from "@platform/shared-validation";
 import { PasswordField } from "@/components/arc/PasswordField";
 import { AuthCardShell } from "@/components/auth/AuthCardShell";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { ErrorState } from "@/components/common/States";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { authApi, extractApiErrorMessage } from "@/lib/api-client";
+import { authApi, extractApiErrorMessage, sanitizeSafeRedirectPath } from "@/lib/api-client";
 
-export default function LoginPage() {
+function LoginFormContent() {
   const router = useRouter();
-  const queryClient = useQueryClient();
+  const searchParams = useSearchParams();
+  const { isAuthenticated, isLoading, setUser } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
+
+  const oauthError = searchParams.get("oauthError");
+  const redirectTo = sanitizeSafeRedirectPath(searchParams.get("next"), "/dashboard");
+
+  useEffect(() => {
+    if (!isLoading && isAuthenticated) {
+      router.replace(redirectTo);
+    }
+  }, [isLoading, isAuthenticated, redirectTo, router]);
 
   const {
     register,
@@ -32,8 +42,8 @@ export default function LoginPage() {
     setServerError(null);
     try {
       const { user } = await authApi.login(values);
-      queryClient.setQueryData(["auth", "me"], { user });
-      router.push("/workspace");
+      setUser(user);
+      router.push(redirectTo);
     } catch (error) {
       setServerError(extractApiErrorMessage(error, "Unable to sign in"));
     }
@@ -42,7 +52,9 @@ export default function LoginPage() {
   return (
     <AuthCardShell
       title="Welcome back"
-      subtitle="Sign in with your email to open your 3D workspace and generation queue."
+      subtitle="Sign in with Google or your email to open your 3D workspace."
+      oauthError={oauthError}
+      redirectTo={redirectTo}
       footer={
         <>
           Don&apos;t have an account?{" "}
@@ -94,5 +106,13 @@ export default function LoginPage() {
         </Button>
       </form>
     </AuthCardShell>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-black" />}>
+      <LoginFormContent />
+    </Suspense>
   );
 }

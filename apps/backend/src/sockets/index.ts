@@ -1,7 +1,7 @@
 import type { Server as HttpServer } from "node:http";
 import { Server as SocketIOServer } from "socket.io";
 import type { SocketServerToClientEvents } from "@platform/shared-types";
-import { env } from "../config/env.js";
+import { env, getAllowedOrigins } from "../config/env.js";
 import { logger } from "../config/logger.js";
 import { AUTH_COOKIE_NAME, verifyAuthToken } from "../services/authService.js";
 
@@ -25,7 +25,7 @@ export function initSocketServer(
 ): SocketIOServer<Record<string, never>, SocketServerToClientEvents> {
   ioInstance = new SocketIOServer(httpServer, {
     cors: {
-      origin: env.CORS_ORIGIN.split(",").map((item) => item.trim()),
+      origin: getAllowedOrigins(env),
       credentials: true,
     },
   });

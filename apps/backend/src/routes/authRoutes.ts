@@ -1,6 +1,9 @@
 import { Router } from "express";
 import {
+  authProvidersStatus,
   forgotPassword,
+  googleAuthCallback,
+  googleAuthStart,
   login,
   logout,
   me,
@@ -18,6 +21,10 @@ import {
 } from "@platform/shared-validation";
 
 export const authRouter = Router();
+
+authRouter.get("/providers", authProvidersStatus);
+authRouter.get("/google", authRateLimiter, googleAuthStart);
+authRouter.get("/google/callback", authRateLimiter, googleAuthCallback);
 
 authRouter.post("/register", authRateLimiter, validateBody(registerSchema), register);
 authRouter.post("/login", authRateLimiter, validateBody(loginSchema), login);
