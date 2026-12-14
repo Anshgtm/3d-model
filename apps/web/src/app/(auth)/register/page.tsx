@@ -1,25 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
 import { registerSchema, type RegisterInput } from "@platform/shared-validation";
 import { PasswordField } from "@/components/arc/PasswordField";
 import { AuthCardShell } from "@/components/auth/AuthCardShell";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { ErrorState } from "@/components/common/States";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { authApi, extractApiErrorMessage } from "@/lib/api-client";
+import { authApi, extractApiErrorMessage, sanitizeSafeRedirectPath } from "@/lib/api-client";
 
-export default function RegisterPage() {
+function RegisterFormContent() {
   const router = useRouter();
-  const queryClient = useQueryClient();
+  const searchParams = useSearchParams();
+  const { isAuthenticated, isLoading, setUser } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
   const [productUpdates, setProductUpdates] = useState(false);
+
+  const oauthError = searchParams.get("oauthError");
+  const redirectTo = sanitizeSafeRedirectPath(searchParams.get("next"), "/dashboard");
+
+  useEffect(() => {
+    if (!isLoading && isAuthenticated) {
+      router.replace(redirectTo);
+    }
+  }, [isLoading, isAuthenticated, redirectTo, router]);
 
   const {
     register,
@@ -36,8 +46,8 @@ export default function RegisterPage() {
     setServerError(null);
     try {
       const { user } = await authApi.register(values);
-      queryClient.setQueryData(["auth", "me"], { user });
-      router.push("/workspace");
+      setUser(user);
+      router.push(redirectTo);
     } catch (error) {
       setServerError(extractApiErrorMessage(error, "Unable to create account"));
     }
@@ -46,7 +56,9 @@ export default function RegisterPage() {
   return (
     <AuthCardShell
       title="Create your account"
-      subtitle="Start with your work email. You can invite your team after."
+      subtitle="Continue with Google or start with your work email."
+      oauthError={oauthError}
+      redirectTo={redirectTo}
       footer={
         <>
           Have an account?{" "}
@@ -128,5 +140,13 @@ export default function RegisterPage() {
         </p>
       </form>
     </AuthCardShell>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-black" />}>
+      <RegisterFormContent />
+    </Suspense>
   );
 }

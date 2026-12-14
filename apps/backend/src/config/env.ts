@@ -9,6 +9,7 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(4000),
   BACKEND_PUBLIC_URL: z.string().url().optional(),
+  FRONTEND_URL: z.string().url().optional(),
   CORS_ORIGIN: z.string().default("http://localhost:3000"),
   MONGODB_URI: z.string().min(1).default("mongodb://localhost:27017/meshforge_3d"),
   REDIS_URL: z.string().min(1).default("redis://localhost:6379"),
@@ -19,6 +20,13 @@ const envSchema = z.object({
     .optional()
     .transform((v) => v === "true"),
   COOKIE_SAME_SITE: z.enum(["lax", "strict", "none"]).default("lax"),
+  GOOGLE_CLIENT_ID: z.string().optional().default(""),
+  GOOGLE_CLIENT_SECRET: z.string().optional().default(""),
+  GOOGLE_CALLBACK_URL: z
+    .string()
+    .optional()
+    .transform((v) => (v && v.trim().length > 0 ? v.trim() : undefined))
+    .pipe(z.string().url().optional()),
   AI_ENGINE_URL: z.string().url().default("http://localhost:8000"),
   INTERNAL_AI_SERVICE_SECRET: z.string().min(8).default("dev-internal-secret"),
   S3_STORAGE_MODE: z.enum(["s3", "local"]).default("local"),
@@ -42,6 +50,36 @@ if (!parsed.success) {
   throw new Error("Backend environment validation failed");
 }
 
+export function getAllowedOrigins(config: EnvConfig = env): string[] {
+  const origins = new Set(
+    config.CORS_ORIGIN.split(",")
+      .map((item) => item.trim())
+      .filter(Boolean)
+  );
+  if (config.FRONTEND_URL) {
+    origins.add(config.FRONTEND_URL);
+  }
+  return Array.from(origins);
+}
+
+export function getFrontendUrl(config: EnvConfig = env): string {
+  if (config.FRONTEND_URL) {
+    return config.FRONTEND_URL.replace(/\/+$/, "");
+  }
+  const firstCors = config.CORS_ORIGIN.split(",")
+    .map((item) => item.trim())
+    .find(Boolean);
+  return (firstCors || "http://localhost:3000").replace(/\/+$/, "");
+}
+
+export function getGoogleCallbackUrl(config: EnvConfig = env): string {
+  if (config.GOOGLE_CALLBACK_URL) {
+    return config.GOOGLE_CALLBACK_URL;
+  }
+  const base = (config.BACKEND_PUBLIC_URL || `http://localhost:${config.PORT}`).replace(/\/+$/, "");
+  return `${base}/api/auth/google/callback`;
+}
+
 export function assertProductionEnvSafety(config: EnvConfig): void {
   if (config.NODE_ENV !== "production") return;
   if (
@@ -57,6 +95,9 @@ export function assertProductionEnvSafety(config: EnvConfig): void {
     config.INTERNAL_AI_SERVICE_SECRET.length < 16
   ) {
     throw new Error("Unsafe INTERNAL_AI_SERVICE_SECRET configured for production environment");
+  }
+  if (config.COOKIE_SAME_SITE === "none" && !config.COOKIE_SECURE) {
+    throw new Error("COOKIE_SECURE must be true when COOKIE_SAME_SITE is 'none'");
   }
 }
 

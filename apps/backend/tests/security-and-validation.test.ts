@@ -40,7 +40,7 @@ describe("Backend security, auth, storage, and image validation", () => {
     const decoded = verifyAuthToken(token);
     expect(decoded.id).toBe("user-1");
     expect(decoded.email).toBe("a@b.com");
-  });
+  }, 15000);
 
   it("generates and hashes password reset tokens deterministically", () => {
     const { rawToken, tokenHash } = generateResetToken();

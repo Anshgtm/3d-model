@@ -3,35 +3,20 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BookOpen, Box, Clock, Cpu, FolderKanban, Home, Layers, LogOut } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { NotchNavbar, type NotchNavItem } from "@/components/vengeance/NotchNavbar";
 import { Button } from "@/components/ui/button";
 import { LiquidButton } from "@/components/ui/liquid-button";
-import { authApi } from "@/lib/api-client";
 
 export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app" }) {
   const pathname = usePathname();
   const router = useRouter();
-  const queryClient = useQueryClient();
-
-  const { data: meData } = useQuery({
-    queryKey: ["auth", "me"],
-    queryFn: () => authApi.me(),
-    retry: false,
-    staleTime: 30_000,
-  });
-
-  const user = meData?.user ?? null;
+  const { user, logout } = useAuth();
 
   const handleLogout = async () => {
-    try {
-      await authApi.logout();
-    } finally {
-      queryClient.setQueryData(["auth", "me"], null);
-      queryClient.clear();
-      router.push("/login");
-    }
+    await logout();
+    router.push("/login");
   };
 
   const { leftItems, rightItems } = useMemo<{

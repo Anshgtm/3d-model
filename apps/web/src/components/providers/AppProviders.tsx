@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/reac
 import { useEffect, useState, type ReactNode } from "react";
 import { io, type Socket } from "socket.io-client";
 import type { SocketServerToClientEvents } from "@platform/shared-types";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 import { SOCKET_BASE_URL } from "@/lib/api-client";
 
 export function GenerationSocketBridge({ enabled }: { enabled: boolean }) {
@@ -62,5 +63,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
       })
   );
 
-  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>{children}</AuthProvider>
+    </QueryClientProvider>
+  );
 }

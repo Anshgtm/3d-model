@@ -3,31 +3,24 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { GenerationSocketBridge } from "@/components/providers/AppProviders";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { authApi } from "@/lib/api-client";
 
 export function ProtectedAppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const isWorkspaceRoute = pathname === "/workspace";
-
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["auth", "me"],
-    queryFn: () => authApi.me(),
-    retry: false,
-  });
-
-  const isAuthenticated = Boolean(data?.user);
+  const { isLoading, isAuthenticated, isError } = useAuth();
 
   useEffect(() => {
     if (!isWorkspaceRoute && !isLoading && (isError || !isAuthenticated)) {
-      router.replace("/login");
+      const nextTarget = pathname ? `?next=${encodeURIComponent(pathname)}` : "";
+      router.replace(`/login${nextTarget}`);
     }
-  }, [isWorkspaceRoute, isLoading, isError, isAuthenticated, router]);
+  }, [isWorkspaceRoute, isLoading, isError, isAuthenticated, pathname, router]);
 
   if (isLoading && !isWorkspaceRoute) {
     return (

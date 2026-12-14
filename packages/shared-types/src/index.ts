@@ -42,11 +42,15 @@ export interface ProviderDescriptor {
   isMock: boolean;
 }
 
+export type AuthProvider = "local" | "google";
+
 export interface UserDto {
   id: string;
   name: string;
   email: string;
   avatar: string | null;
+  provider: AuthProvider;
+  providers: AuthProvider[];
   credits: number;
   role: "user" | "admin";
   createdAt: string;

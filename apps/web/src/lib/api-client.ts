@@ -24,6 +24,23 @@ export const API_BASE_URL =
 export const SOCKET_BASE_URL =
   process.env.NEXT_PUBLIC_SOCKET_URL || API_BASE_URL;
 
+export function sanitizeSafeRedirectPath(rawPath?: string | null, fallback = "/dashboard"): string {
+  if (!rawPath) return fallback;
+  const trimmed = rawPath.trim();
+  if (
+    !trimmed ||
+    trimmed.length > 512 ||
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/\\") ||
+    trimmed.includes("://") ||
+    trimmed.includes("@")
+  ) {
+    return fallback;
+  }
+  return trimmed;
+}
+
 export const api = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,
@@ -50,6 +67,14 @@ export function extractApiErrorMessage(error: unknown, fallback = "Request faile
 }
 
 export const authApi = {
+  async providers(): Promise<{ providers: { local: boolean; google: boolean } }> {
+    const { data } = await api.get("/api/auth/providers");
+    return data;
+  },
+  getGoogleAuthUrl(redirectTo = "/dashboard"): string {
+    const safePath = sanitizeSafeRedirectPath(redirectTo, "/dashboard");
+    return `${API_BASE_URL}/api/auth/google?redirectTo=${encodeURIComponent(safePath)}`;
+  },
   async register(input: RegisterInput): Promise<{ user: UserDto }> {
     const { data } = await api.post("/api/auth/register", input);
     return data;

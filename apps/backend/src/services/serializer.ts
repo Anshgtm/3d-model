@@ -11,11 +11,19 @@ import type { IUser } from "../models/User.js";
 import { createSignedDownloadUrl } from "./storageService.js";
 
 export function toUserDto(user: IUser): UserDto {
+  const primaryProvider = user.provider ?? "local";
+  const providers =
+    Array.isArray(user.providers) && user.providers.length > 0
+      ? user.providers
+      : [primaryProvider];
+
   return {
     id: user._id.toString(),
     name: user.name,
     email: user.email,
     avatar: user.avatar,
+    provider: primaryProvider,
+    providers,
     credits: user.credits,
     role: user.role,
     createdAt: user.createdAt.toISOString(),
