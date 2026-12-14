@@ -1,138 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { Box, Cpu, Gamepad2, Globe, ShieldCheck, Wand2 } from "lucide-react";
 import { SiteFooter } from "@/components/arc/SiteFooter";
 import { HeroSection55 } from "@/components/landing/HeroSection55";
 import { HeroStudioDock } from "@/components/landing/HeroStudioDock";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollProgressBar, ScrollReveal } from "@/components/reactbits/ScrollReveal";
-import ExpandableBentoGrid, { type BentoGridItem } from "@/components/ui/expandable-bento-grid";
 import { PerspectiveGrid } from "@/components/ui/perspective-grid";
+import {
+  CylinderCarousel,
+  type CylinderCarouselImage,
+} from "@/components/vengeance/CylinderCarousel";
 import { SAMPLE_GLB_ASSETS, type SampleAsset } from "@/lib/sample-catalog";
 import { useWorkspaceStore } from "@/stores/workspace-store";
 
-const BENTO_CAPABILITIES: BentoGridItem[] = [
-  {
-    id: "product-design",
-    title: "Product Design",
-    subtitle: "Studio photos to rotatable 3D inspection meshes",
-    description: "Convert reference photography into calibrated PBR assets with bounding dimensions.",
-    icon: <Box className="h-6 w-6 text-[#F97316]" />,
-    accentClassName: "border-[#F97316]/25 bg-[#F97316]/10",
-    href: "/workspace",
-    ctaLabel: "Open Studio",
-    content: (
-      <>
-        <p>
-          Upload clean studio PNG, JPG, or WEBP product shots and reconstruct watertight geometry with baseColor, roughness, and metallic maps ready for design review.
-        </p>
-        <p>
-          Every output stores real bounding-box dimensions, triangle counts, and a high-resolution thumbnail so teams can inspect proportions directly in Three.js.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "game-blockouts",
-    title: "Game Blockouts",
-    subtitle: "Rapid props, terrain kits & modular assets",
-    description: "Generate Blender- and Godot-ready Y-up meshes from text prompts or concept art.",
-    icon: <Gamepad2 className="h-6 w-6 text-[#818CF8]" />,
-    accentClassName: "border-[#6366F1]/25 bg-[#6366F1]/10",
-    href: "/workspace",
-    ctaLabel: "Try Prompting",
-    content: (
-      <>
-        <p>
-          Iterate quickly on environment props, sci-fi hardware, and architectural blockouts using decoupled FLUX.1 → TRELLIS.2 or fast TripoSR pipelines.
-        </p>
-        <p>
-          Inspect wireframe topology overlays directly in the MeshForge viewport before exporting GLB or GLTF assets into your engine pipeline.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "web-xr",
-    title: "Web & XR Previews",
-    subtitle: "Self-contained GLB 2.0 for Three.js & WebXR",
-    description: "Streamline 3D web experiences with packed binary textures and world-origin alignment.",
-    icon: <Globe className="h-6 w-6 text-[#22D3EE]" />,
-    accentClassName: "border-[#22D3EE]/25 bg-[#22D3EE]/10",
-    href: "/workspace",
-    ctaLabel: "Launch Viewer",
-    content: (
-      <>
-        <p>
-          MeshForge packages geometry and PBR texture maps into compact binary GLB files designed to stream cleanly into @react-three/fiber and WebXR runtimes.
-        </p>
-        <p>
-          Every asset is centered at world origin (0, 0, 0) with verified face winding so camera framing and OrbitControls behave predictably out of the box.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "private-infra",
-    title: "Private CUDA Infrastructure",
-    subtitle: "Self-hostable workers with JWT ownership isolation",
-    description: "Run behind VPC firewalls using Express, Redis/BullMQ, FastAPI, and S3 storage.",
-    icon: <ShieldCheck className="h-6 w-6 text-[#34D399]" />,
-    accentClassName: "border-[#10B981]/25 bg-[#10B981]/10",
-    href: "/docs",
-    ctaLabel: "Read Docs",
-    content: (
-      <>
-        <p>
-          Keep proprietary product concepts and 3D pipelines entirely inside your own GPU infrastructure with zero paid third-party 3D API dependencies.
-        </p>
-        <p>
-          Asynchronous BullMQ queues dispatch jobs to isolated Python CUDA workers with signed object storage URLs and strict per-user job ownership checks.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "open-models",
-    title: "Open-Source AI Models",
-    subtitle: "TRELLIS.2 (4B), Hunyuan3D 2.1 & TripoSR",
-    description: "Choose the reconstruction checkpoint that matches your GPU VRAM and fidelity target.",
-    icon: <Cpu className="h-6 w-6 text-[#A855F7]" />,
-    accentClassName: "border-[#A855F7]/25 bg-[#A855F7]/10",
-    href: "/docs",
-    ctaLabel: "Model Specs",
-    content: (
-      <>
-        <p>
-          Switch seamlessly between Microsoft TRELLIS.2 (24 GB+ VRAM, rich PBR materials), Tencent Hunyuan3D 2.1 (20 GB+ VRAM, 2K multi-view textures), and MIT-licensed TripoSR (6 GB+ VRAM).
-        </p>
-        <p>
-          Text-to-3D uses a decoupled two-stage Text-to-Image → Image-to-3D strategy for sharper silhouette control.
-        </p>
-      </>
-    ),
-  },
-  {
-    id: "mesh-normalization",
-    title: "Blender Post-Processing",
-    subtitle: "Automated manifold checks & normal recalculation",
-    description: "Headless Trimesh, Open3D, and Blender normalization before every export.",
-    icon: <Wand2 className="h-6 w-6 text-[#F59E0B]" />,
-    accentClassName: "border-[#F59E0B]/25 bg-[#F59E0B]/10",
-    href: "/docs",
-    ctaLabel: "Pipeline Guide",
-    content: (
-      <>
-        <p>
-          Completed inference outputs pass through an automated Python post-processing worker using Trimesh, Open3D, and headless Blender.
-        </p>
-        <p>
-          The worker validates manifold topology, recalculates vertex normals, normalizes Y-up orientation, records polygon metadata, and captures preview thumbnails.
-        </p>
-      </>
-    ),
-  },
+const SHOWCASE_3D_IMAGES: CylinderCarouselImage[] = [
+  { src: "/showcase/hypercar-3d.jpg", alt: "Carbon Hypercar — Text-to-3D" },
+  { src: "/showcase/drone-3d.jpg", alt: "Orbital Drone — TRELLIS.2" },
+  { src: "/showcase/helmet-3d.jpg", alt: "Titanium Visor Helmet — PBR Mesh" },
+  { src: "/showcase/watch-3d.jpg", alt: "Skeleton Chronograph — Image-to-3D" },
+  { src: "/showcase/pavilion-3d.jpg", alt: "Cantilever Pavilion — GLB 2.0" },
+  { src: "/showcase/sneaker-3d.jpg", alt: "Carbon Knit Sneaker — TripoSR" },
 ];
 
 export default function HomePage() {
@@ -178,23 +66,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. EXPANDABLE BENTO CAPABILITIES */}
+      {/* 3. 3D CYLINDER WORK SHOWCASE */}
       <section id="capabilities" className="bg-transparent">
-        <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 space-y-10">
-          <ScrollReveal className="flex flex-col items-center text-center space-y-2 pointer-events-auto">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#F97316]">
-              Capabilities &amp; Use Cases
-            </p>
-            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Built for Production 3D Pipelines
-            </h2>
-            <p className="mx-auto max-w-2xl text-sm text-[#A1A1AA]">
-              Click any bento card to inspect architecture specs, supported checkpoints, and mesh post-processing guarantees.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.08} className="pointer-events-auto">
-            <ExpandableBentoGrid items={BENTO_CAPABILITIES} />
+        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-12">
+          <ScrollReveal delay={0.05} className="pointer-events-auto">
+            <CylinderCarousel
+              images={SHOWCASE_3D_IMAGES}
+              cardWidth={230}
+              animationDuration={32}
+            />
           </ScrollReveal>
         </div>
       </section>
