@@ -15,12 +15,12 @@ import { SAMPLE_GLB_ASSETS, type SampleAsset } from "@/lib/sample-catalog";
 import { useWorkspaceStore } from "@/stores/workspace-store";
 
 const SHOWCASE_3D_IMAGES: CylinderCarouselImage[] = [
-  { src: "/showcase/hypercar-3d.jpg", alt: "Carbon Hypercar — Text-to-3D" },
-  { src: "/showcase/drone-3d.jpg", alt: "Orbital Drone — TRELLIS.2" },
-  { src: "/showcase/helmet-3d.jpg", alt: "Titanium Visor Helmet — PBR Mesh" },
-  { src: "/showcase/watch-3d.jpg", alt: "Skeleton Chronograph — Image-to-3D" },
-  { src: "/showcase/pavilion-3d.jpg", alt: "Cantilever Pavilion — GLB 2.0" },
-  { src: "/showcase/sneaker-3d.jpg", alt: "Carbon Knit Sneaker — TripoSR" },
+  { src: "/showcase/hypercar-3d.jpg", alt: "Carbon Hypercar" },
+  { src: "/showcase/drone-3d.jpg", alt: "Orbital Drone" },
+  { src: "/showcase/helmet-3d.jpg", alt: "Titanium Helmet" },
+  { src: "/showcase/watch-3d.jpg", alt: "Skeleton Chronograph" },
+  { src: "/showcase/pavilion-3d.jpg", alt: "Cantilever Pavilion" },
+  { src: "/showcase/sneaker-3d.jpg", alt: "Carbon Sneaker" },
 ];
 
 export default function HomePage() {

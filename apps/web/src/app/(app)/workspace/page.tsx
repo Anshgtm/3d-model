@@ -9,7 +9,6 @@ import {
   PanelLeftOpen,
   PanelRightOpen,
   Sliders,
-  Sparkles,
   Type,
   X,
 } from "lucide-react";
@@ -547,10 +546,7 @@ function WorkspaceContent() {
             <span>Queueing Job...</span>
           </>
         ) : (
-          <>
-            <Sparkles className="h-4 w-4" />
-            <span>Generate 3D Model</span>
-          </>
+          <span>Generate 3D Model</span>
         )}
       </Button>
 
