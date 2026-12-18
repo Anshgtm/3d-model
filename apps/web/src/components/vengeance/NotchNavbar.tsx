@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export interface NotchNavItem {
   label: string;
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon?: React.ComponentType<{ className?: string }>;
   active?: boolean;
 }
 
@@ -27,16 +27,18 @@ function NotchNavLink({ href, icon: Icon, label, active }: NotchNavItem) {
     <Link
       href={href}
       className={cn(
-        "group flex items-center gap-1.5 text-xs font-medium transition-colors whitespace-nowrap",
+        "group flex items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap",
         active ? "text-white" : "text-[#A1A1AA] hover:text-white"
       )}
     >
-      <Icon
-        className={cn(
-          "h-3.5 w-3.5 transition-opacity",
-          active ? "opacity-100 text-[#F97316]" : "opacity-70 group-hover:opacity-100"
-        )}
-      />
+      {Icon && (
+        <Icon
+          className={cn(
+            "h-3.5 w-3.5 transition-opacity",
+            active ? "opacity-100 text-[#F97316]" : "opacity-70 group-hover:opacity-100"
+          )}
+        />
+      )}
       <span>{label}</span>
     </Link>
   );
@@ -251,9 +253,9 @@ export function NotchNavbar({
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#D4D4D8] transition-colors hover:bg-white/5 hover:text-white"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-[#D4D4D8] transition-colors hover:bg-white/5 hover:text-white"
                 >
-                  <item.icon className="h-4 w-4 text-[#94A3B8]" />
+                  {item.icon && <item.icon className="h-4 w-4 text-[#94A3B8]" />}
                   <span>{item.label}</span>
                 </Link>
               ))}

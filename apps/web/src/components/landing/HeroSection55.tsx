@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { LiquidButton } from "@/components/ui/liquid-button";
 import { MorphText } from "@/components/ui/morph-text";
@@ -32,7 +31,7 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-12 pb-6 sm:px-6 sm:pt-14 sm:pb-8 lg:pt-16 lg:pb-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center pointer-events-auto">
-          <h1 className="mx-auto w-full text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[82px] lg:leading-[1.03]">
+          <h1 className="mx-auto w-full text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[82px] lg:leading-[1.03]">
             <span className="block">From imagination</span>
             <MorphText
               words={["to 3D geometry.", "to textured mesh.", "to studio GLB."]}
@@ -40,7 +39,7 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
               fontSize="inherit"
               fontFamily="var(--font-sans)"
               className="w-full"
-              textClassName="font-semibold tracking-tight text-white"
+              textClassName="font-extrabold tracking-tight text-white"
             />
           </h1>
 
@@ -48,7 +47,7 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg"
+            className="mx-auto mt-4 max-w-xl text-base font-semibold leading-relaxed text-[#A1A1AA] sm:text-lg"
           >
             Write the prompt and upload images and we will convert that into 3D model
           </motion.p>
@@ -76,7 +75,6 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
               }}
             >
               <span>Initialize Studio</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
             </LiquidButton>
 
             <LiquidButton
@@ -93,7 +91,6 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
               }}
             >
               <span>Explore System</span>
-              <ArrowDownRight className="h-3.5 w-3.5" />
             </LiquidButton>
           </motion.div>
         </div>

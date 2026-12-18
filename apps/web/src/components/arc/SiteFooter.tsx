@@ -120,7 +120,7 @@ function FooterLink({
 export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(function SiteFooter(
   {
     brand = { name: "MeshForge", href: "/" },
-    tagline = "Open-source Text-to-3D and Image-to-3D studio powered by self-hosted CUDA inference.",
+    tagline = "Text-to-3D and Image-to-3D studio.",
     columns = DEFAULT_COLUMNS,
     legal = DEFAULT_LEGAL,
     socials = [],

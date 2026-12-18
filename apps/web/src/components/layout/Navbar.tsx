@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo } from "react";
-import { BookOpen, Box, Clock, Cpu, FolderKanban, Home, Layers, LogOut } from "lucide-react";
+import { Box, LogOut } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { NotchNavbar, type NotchNavItem } from "@/components/vengeance/NotchNavbar";
 import { Button } from "@/components/ui/button";
@@ -34,24 +34,24 @@ export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app
     if (variant === "marketing") {
       return {
         leftItems: markActive([
-          { href: "/", label: "Home", icon: Home },
-          { href: "/#studio-dock", label: "Studio", icon: Layers },
+          { href: "/", label: "Home" },
+          { href: "/#studio-dock", label: "Studio" },
         ]),
         rightItems: markActive([
-          { href: "/#capabilities", label: "Capabilities", icon: Cpu },
-          { href: "/docs", label: "Docs", icon: BookOpen },
+          { href: "/#capabilities", label: "Showcase" },
+          { href: "/docs", label: "Docs" },
         ]),
       };
     }
 
     return {
       leftItems: markActive([
-        { href: "/workspace", label: "Workspace", icon: Box },
-        { href: "/dashboard", label: "Dashboard", icon: FolderKanban },
+        { href: "/workspace", label: "Workspace" },
+        { href: "/dashboard", label: "Dashboard" },
       ]),
       rightItems: markActive([
-        { href: "/history", label: "History", icon: Clock },
-        { href: "/docs", label: "Docs", icon: BookOpen },
+        { href: "/history", label: "History" },
+        { href: "/docs", label: "Docs" },
       ]),
     };
   }, [variant, pathname]);
@@ -61,7 +61,7 @@ export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app
       <div className="flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-[#08080A] transition-transform group-hover:scale-105">
         <Box className="h-3.5 w-3.5 text-[#F97316]" />
       </div>
-      <span className="text-sm font-semibold tracking-tight text-white">MeshForge</span>
+      <span className="text-sm font-bold tracking-tight text-white">MeshForge</span>
     </Link>
   );
 
@@ -84,7 +84,7 @@ export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app
     <>
       <Link
         href="/login"
-        className="text-xs font-medium text-[#A1A1AA] hover:text-white transition-colors whitespace-nowrap"
+        className="text-xs font-semibold text-[#A1A1AA] hover:text-white transition-colors whitespace-nowrap"
       >
         Login
       </Link>

@@ -52,7 +52,7 @@ function LoginFormContent() {
   return (
     <AuthCardShell
       title="Welcome back"
-      subtitle="Sign in with Google or your email to open your 3D workspace."
+      subtitle="Sign in to your 3D workspace."
       oauthError={oauthError}
       redirectTo={redirectTo}
       footer={

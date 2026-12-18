@@ -20,7 +20,6 @@ function RegisterFormContent() {
   const searchParams = useSearchParams();
   const { isAuthenticated, isLoading, setUser } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
-  const [productUpdates, setProductUpdates] = useState(false);
 
   const oauthError = searchParams.get("oauthError");
   const redirectTo = sanitizeSafeRedirectPath(searchParams.get("next"), "/dashboard");
@@ -56,7 +55,7 @@ function RegisterFormContent() {
   return (
     <AuthCardShell
       title="Create your account"
-      subtitle="Continue with Google or start with your work email."
+      subtitle="Sign up with Google or your email."
       oauthError={oauthError}
       redirectTo={redirectTo}
       footer={
@@ -109,35 +108,13 @@ function RegisterFormContent() {
           {...register("password")}
         />
 
-        <label className="flex items-center gap-2.5 text-xs text-[#92978F] cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={productUpdates}
-            onChange={(e) => setProductUpdates(e.target.checked)}
-            className="h-3.5 w-3.5 rounded border border-[#2B302B] bg-[#101110] accent-[#A3E635]"
-          />
-          <span>Email me product updates</span>
-        </label>
-
         <Button
           type="submit"
-          className="h-10 w-full rounded-lg bg-[#F5F5F0] text-sm font-medium text-[#101110] hover:bg-white"
+          className="h-10 w-full rounded-lg bg-[#F5F5F0] text-sm font-semibold text-[#101110] hover:bg-white"
           disabled={isSubmitting}
         >
           {isSubmitting ? "Creating account..." : "Create account"}
         </Button>
-
-        <p className="text-center text-[11px] text-[#71776F]">
-          By creating an account you agree to the{" "}
-          <Link href="/docs" className="text-[#92978F] underline underline-offset-2 hover:text-[#F5F5F0]">
-            Terms
-          </Link>{" "}
-          and{" "}
-          <Link href="/docs" className="text-[#92978F] underline underline-offset-2 hover:text-[#F5F5F0]">
-            Privacy policy
-          </Link>
-          .
-        </p>
       </form>
     </AuthCardShell>
   );
