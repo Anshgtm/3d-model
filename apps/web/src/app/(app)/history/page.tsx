@@ -109,7 +109,7 @@ export default function HistoryPage() {
           description="Submitted Text-to-3D and Image-to-3D jobs appear here with thumbnails and export links."
           action={
             <Button asChild size="sm">
-              <Link href="/workspace">Start Generation</Link>
+              <Link href="/studio">Start Generation</Link>
             </Button>
           }
         />
@@ -178,7 +178,7 @@ export default function HistoryPage() {
                   </>
                 ) : (
                   <Button asChild size="sm" variant="outline">
-                    <Link href={`/workspace?generationId=${gen.id}`}>Open Job</Link>
+                    <Link href={`/studio?generationId=${gen.id}`}>Open Job</Link>
                   </Button>
                 )}
               </div>

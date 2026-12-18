@@ -1,14 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { assertProductionEnvSafety, env } from "../src/config/env.js";
 import { enhancePromptText } from "../src/services/aiClientService.js";
-import {
-  generateResetToken,
-  hashPassword,
-  hashResetToken,
-  signAuthToken,
-  verifyAuthToken,
-  verifyPassword,
-} from "../src/services/authService.js";
 import { calculateGenerationCost } from "../src/services/creditService.js";
 import {
   sanitizeObjectKey,
@@ -29,25 +21,7 @@ function createFakePngHeader(width: number, height: number): Buffer {
   return buf;
 }
 
-describe("Backend security, auth, storage, and image validation", () => {
-  it("hashes and verifies passwords and JWT tokens", async () => {
-    const hash = await hashPassword("StrongPass123");
-    expect(hash).not.toBe("StrongPass123");
-    expect(await verifyPassword("StrongPass123", hash)).toBe(true);
-    expect(await verifyPassword("WrongPass123", hash)).toBe(false);
-
-    const token = signAuthToken({ id: "user-1", email: "a@b.com", role: "user" });
-    const decoded = verifyAuthToken(token);
-    expect(decoded.id).toBe("user-1");
-    expect(decoded.email).toBe("a@b.com");
-  }, 15000);
-
-  it("generates and hashes password reset tokens deterministically", () => {
-    const { rawToken, tokenHash } = generateResetToken();
-    expect(rawToken.length).toBeGreaterThanOrEqual(32);
-    expect(hashResetToken(rawToken)).toBe(tokenHash);
-  });
-
+describe("Backend security, storage, and image validation", () => {
   it("rejects path traversal in object keys and validates HMAC local signatures", () => {
     expect(() => sanitizeObjectKey("../secret.txt")).toThrow();
     expect(() => sanitizeObjectKey("uploads/../../etc/passwd")).toThrow();

@@ -36,7 +36,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  authApi,
   extractApiErrorMessage,
   generationsApi,
   modelsApi,
@@ -219,17 +218,9 @@ function WorkspaceContent() {
     }
   }, [searchParams, setActiveGenerationId, setPreviewModel]);
 
-  const { data: meData } = useQuery({
-    queryKey: ["auth", "me"],
-    queryFn: () => authApi.me(),
-    retry: false,
-  });
-  const isAuthenticated = Boolean(meData?.user);
-
   const { data: providersData } = useQuery({
     queryKey: ["providers"],
     queryFn: () => providersApi.list(),
-    enabled: isAuthenticated,
     staleTime: 20_000,
     retry: false,
   });
@@ -237,14 +228,13 @@ function WorkspaceContent() {
   const { data: projectsData } = useQuery({
     queryKey: ["projects"],
     queryFn: () => projectsApi.list(),
-    enabled: isAuthenticated,
     retry: false,
   });
 
   const { data: activeGenData } = useQuery({
     queryKey: ["generation", activeGenerationId],
     queryFn: () => generationsApi.getById(activeGenerationId!),
-    enabled: Boolean(activeGenerationId && isAuthenticated),
+    enabled: Boolean(activeGenerationId),
     refetchInterval: (query) => {
       const status = query.state.data?.generation?.status;
       if (!status || ["completed", "failed", "cancelled"].includes(status)) {
@@ -260,8 +250,7 @@ function WorkspaceContent() {
     queryKey: ["model", activeGeneration?.model?.id],
     queryFn: () => modelsApi.getById(activeGeneration!.model!.id),
     enabled: Boolean(
-      isAuthenticated &&
-        activeGeneration?.status === "completed" &&
+      activeGeneration?.status === "completed" &&
         activeGeneration?.model?.id
     ),
   });
@@ -336,11 +325,6 @@ function WorkspaceContent() {
         setUploadedLocalPreview(preview);
         setDraftImage(file, preview);
 
-        if (!isAuthenticated) {
-          setUploadError("Validated locally. Sign in with backend running to upload to storage.");
-          return;
-        }
-
         setIsUploading(true);
         const uploaded = await uploadsApi.uploadFile(file, dims.width, dims.height);
         setUploadedObjectKey(uploaded.objectKey);
@@ -353,7 +337,7 @@ function WorkspaceContent() {
         setIsUploading(false);
       }
     },
-    [isAuthenticated, pushToast, setDraftImage]
+    [pushToast, setDraftImage]
   );
 
   const createMutation = useMutation({
@@ -373,7 +357,6 @@ function WorkspaceContent() {
       setActiveGenerationId(res.generationId);
       pushToast({ title: "Generation queued", description: `Job ${res.generationId}`, variant: "success" });
       void queryClient.invalidateQueries({ queryKey: ["generations"] });
-      void queryClient.invalidateQueries({ queryKey: ["auth", "me"] });
     },
     onError: (err) => {
       const msg = extractApiErrorMessage(err, "Failed to queue generation");
@@ -425,7 +408,6 @@ function WorkspaceContent() {
     );
 
   const canSubmit =
-    isAuthenticated &&
     !isUploading &&
     !createMutation.isPending &&
     Boolean(selectedProviderMeta?.available) &&

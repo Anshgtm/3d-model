@@ -6,16 +6,11 @@ import type {
   ModelFormat,
   ProjectDto,
   ProviderDescriptor,
-  UserDto,
 } from "@platform/shared-types";
 import type {
   CreateGenerationInput,
   CreateProjectInput,
-  ForgotPasswordInput,
-  LoginInput,
   PresignUploadInput,
-  RegisterInput,
-  ResetPasswordInput,
 } from "@platform/shared-validation";
 
 export const API_BASE_URL =
@@ -24,7 +19,7 @@ export const API_BASE_URL =
 export const SOCKET_BASE_URL =
   process.env.NEXT_PUBLIC_SOCKET_URL || API_BASE_URL;
 
-export function sanitizeSafeRedirectPath(rawPath?: string | null, fallback = "/dashboard"): string {
+export function sanitizeSafeRedirectPath(rawPath?: string | null, fallback = "/studio"): string {
   if (!rawPath) return fallback;
   const trimmed = rawPath.trim();
   if (
@@ -65,40 +60,6 @@ export function extractApiErrorMessage(error: unknown, fallback = "Request faile
   }
   return fallback;
 }
-
-export const authApi = {
-  async providers(): Promise<{ providers: { local: boolean; google: boolean } }> {
-    const { data } = await api.get("/api/auth/providers");
-    return data;
-  },
-  getGoogleAuthUrl(redirectTo = "/dashboard"): string {
-    const safePath = sanitizeSafeRedirectPath(redirectTo, "/dashboard");
-    return `${API_BASE_URL}/api/auth/google?redirectTo=${encodeURIComponent(safePath)}`;
-  },
-  async register(input: RegisterInput): Promise<{ user: UserDto }> {
-    const { data } = await api.post("/api/auth/register", input);
-    return data;
-  },
-  async login(input: LoginInput): Promise<{ user: UserDto }> {
-    const { data } = await api.post("/api/auth/login", input);
-    return data;
-  },
-  async logout(): Promise<void> {
-    await api.post("/api/auth/logout");
-  },
-  async me(): Promise<{ user: UserDto }> {
-    const { data } = await api.get("/api/auth/me");
-    return data;
-  },
-  async forgotPassword(input: ForgotPasswordInput): Promise<{ message: string; devResetToken?: string }> {
-    const { data } = await api.post("/api/auth/forgot-password", input);
-    return data;
-  },
-  async resetPassword(input: ResetPasswordInput): Promise<{ message: string }> {
-    const { data } = await api.post("/api/auth/reset-password", input);
-    return data;
-  },
-};
 
 export const providersApi = {
   async list(): Promise<{ providers: ProviderDescriptor[]; aiEngineReachable: boolean }> {
