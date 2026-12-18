@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Download, Minus, RotateCw, Square, X } from "lucide-react";
-import { useAuth } from "@/components/auth/AuthProvider";
 import { ModelViewer } from "@/components/viewer/ModelViewerCanvas";
 import { SAMPLE_GLB_ASSETS, type SampleAsset } from "@/lib/sample-catalog";
 import { useViewerStore } from "@/stores/viewer-store";
@@ -17,7 +16,6 @@ export function HeroStudioDock({
   onSelectSample: (sample: SampleAsset) => void;
 }) {
   const router = useRouter();
-  const { isAuthenticated } = useAuth();
   const { wireframe, autoRotate, setWireframe, setAutoRotate } = useViewerStore();
   const { setPreviewModel } = useWorkspaceStore();
 
@@ -27,9 +25,7 @@ export function HeroStudioDock({
       title: activeSample.title,
       isSample: true,
     });
-    router.push(
-      isAuthenticated ? `/workspace?sample=${activeSample.id}` : "/login?next=%2Fworkspace"
-    );
+    router.push(`/studio?sample=${activeSample.id}`);
   };
 
   return (
@@ -83,7 +79,7 @@ export function HeroStudioDock({
               <div className="space-y-5">
                 <nav aria-label="Preview navigation" className="space-y-1 text-xs font-semibold">
                   <Link
-                    href="/workspace"
+                    href="/studio"
                     className="block rounded-lg px-2.5 py-1.5 text-[#CBD5E1] transition-colors hover:bg-white/5 hover:text-white"
                   >
                     New Model
@@ -101,12 +97,6 @@ export function HeroStudioDock({
                   >
                     {wireframe ? "Solid View" : "Wireframe View"}
                   </button>
-                  <Link
-                    href="/docs"
-                    className="block rounded-lg px-2.5 py-1.5 text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-white"
-                  >
-                    Docs
-                  </Link>
                 </nav>
 
                 <div className="space-y-1.5">
@@ -137,7 +127,7 @@ export function HeroStudioDock({
 
               <div className="border-t border-white/10 pt-3 px-2">
                 <Link
-                  href="/workspace"
+                  href="/studio"
                   className="text-xs font-semibold text-[#60A5FA] hover:text-[#93C5FD]"
                 >
                   Open Studio

@@ -1,79 +1,48 @@
 import type { NextFunction, Request, Response } from "express";
-import mongoose from "mongoose";
 import { isDatabaseConnected } from "../config/db.js";
+import { env } from "../config/env.js";
 import { UserModel } from "../models/User.js";
-import { AUTH_COOKIE_NAME, verifyAuthToken } from "../services/authService.js";
-import { AppError } from "../utils/AppError.js";
+import type { AuthenticatedUser } from "../types/express.js";
 
-export function extractTokenFromRequest(req: Request): string | null {
-  const cookieToken = req.cookies?.[AUTH_COOKIE_NAME];
-  if (typeof cookieToken === "string" && cookieToken.length > 0) {
-    return cookieToken;
-  }
+export const DEFAULT_LOCAL_USER: AuthenticatedUser = {
+  id: "000000000000000000000001",
+  email: "local@meshforge.app",
+  role: "user",
+  provider: "local",
+};
 
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith("Bearer ")) {
-    return authHeader.slice(7).trim();
-  }
+let localUserEnsured = false;
 
-  return null;
-}
-
-export async function requireAuth(req: Request, _res: Response, next: NextFunction): Promise<void> {
-  const token = extractTokenFromRequest(req);
-  if (!token) {
-    next(new AppError(401, "UNAUTHORIZED", "Authentication required"));
+export async function ensureDefaultLocalUser(): Promise<void> {
+  if (localUserEnsured || env.NODE_ENV === "test" || !isDatabaseConnected()) {
     return;
   }
 
+  await UserModel.findByIdAndUpdate(
+    DEFAULT_LOCAL_USER.id,
+    {
+      $setOnInsert: {
+        name: "Local Studio User",
+        email: DEFAULT_LOCAL_USER.email,
+        provider: "local",
+        providers: ["local"],
+        emailVerified: true,
+        credits: 100000,
+        role: "user",
+      },
+    },
+    { upsert: true, new: true }
+  );
+
+  localUserEnsured = true;
+}
+
+export async function requireAuth(req: Request, _res: Response, next: NextFunction): Promise<void> {
   try {
-    const decoded = verifyAuthToken(token);
-    if (!mongoose.Types.ObjectId.isValid(decoded.id)) {
-      next(new AppError(401, "INVALID_TOKEN", "Invalid authentication token"));
-      return;
-    }
-
-    if (!isDatabaseConnected()) {
-      next(
-        new AppError(
-          503,
-          "DATABASE_UNAVAILABLE",
-          "Database connection unavailable while verifying session"
-        )
-      );
-      return;
-    }
-
-    const user = await UserModel.findById(decoded.id);
-    if (!user) {
-      next(new AppError(401, "USER_NOT_FOUND", "Authenticated user no longer exists"));
-      return;
-    }
-
-    req.authUser = user;
-    req.user = {
-      id: user._id.toString(),
-      email: user.email,
-      role: user.role,
-      provider: user.provider ?? "local",
-    };
+    await ensureDefaultLocalUser();
+    req.user = DEFAULT_LOCAL_USER;
     next();
   } catch (err) {
-    if (err instanceof AppError) {
-      next(err);
-      return;
-    }
-    const errName = (err as { name?: string } | null)?.name;
-    if (errName === "MongooseError" || errName === "MongoNetworkError") {
-      next(
-        new AppError(
-          503,
-          "DATABASE_UNAVAILABLE",
-          "Database connection error while verifying session"
-        )
-      );
-      return;
-    }
-    next(new AppError(401, "INVALID_TOKEN", "Session expired or invalid"));
+    next(err);
   }
 }

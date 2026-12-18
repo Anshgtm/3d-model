@@ -6,11 +6,8 @@ import { pinoHttp } from "pino-http";
 import { isDatabaseConnected } from "./config/db.js";
 import { getAllowedOrigins, env } from "./config/env.js";
 import { logger } from "./config/logger.js";
-import { configureGooglePassport, passport } from "./config/passport.js";
-import { csrfOriginProtection } from "./middleware/csrf.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { apiRateLimiter } from "./middleware/rateLimiter.js";
-import { authRouter } from "./routes/authRoutes.js";
 import { generationsRouter } from "./routes/generationsRoutes.js";
 import { modelsRouter } from "./routes/modelsRoutes.js";
 import { projectsRouter } from "./routes/projectsRoutes.js";
@@ -19,8 +16,6 @@ import { uploadsRouter } from "./routes/uploadsRoutes.js";
 
 export function createApp(): Express {
   const app = express();
-
-  configureGooglePassport();
 
   app.set("trust proxy", 1);
   app.use(
@@ -37,8 +32,6 @@ export function createApp(): Express {
   app.use(express.json({ limit: "2mb" }));
   app.use(express.urlencoded({ extended: true }));
   app.use(cookieParser());
-  app.use(passport.initialize());
-  app.use("/api", csrfOriginProtection);
 
   if (env.NODE_ENV !== "test") {
     app.use(pinoHttp({ logger }));
@@ -56,7 +49,6 @@ export function createApp(): Express {
     });
   });
 
-  app.use("/api/auth", authRouter);
   app.use("/api/providers", providersRouter);
   app.use("/api/uploads", uploadsRouter);
   app.use("/api/projects", projectsRouter);

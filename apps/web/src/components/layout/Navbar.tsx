@@ -3,21 +3,13 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo } from "react";
-import { Box, LogOut } from "lucide-react";
-import { useAuth } from "@/components/auth/AuthProvider";
+import { Box } from "lucide-react";
 import { NotchNavbar, type NotchNavItem } from "@/components/vengeance/NotchNavbar";
-import { Button } from "@/components/ui/button";
 import { LiquidButton } from "@/components/ui/liquid-button";
 
 export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app" }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, logout } = useAuth();
-
-  const handleLogout = async () => {
-    await logout();
-    router.push("/login");
-  };
 
   const { leftItems, rightItems } = useMemo<{
     leftItems: NotchNavItem[];
@@ -35,24 +27,18 @@ export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app
       return {
         leftItems: markActive([
           { href: "/", label: "Home" },
-          { href: "/#studio-dock", label: "Studio" },
+          { href: "/#studio-dock", label: "Preview" },
         ]),
-        rightItems: markActive([
-          { href: "/#capabilities", label: "Showcase" },
-          { href: "/docs", label: "Docs" },
-        ]),
+        rightItems: markActive([{ href: "/#capabilities", label: "Showcase" }]),
       };
     }
 
     return {
       leftItems: markActive([
-        { href: "/workspace", label: "Workspace" },
-        { href: "/dashboard", label: "Dashboard" },
-      ]),
-      rightItems: markActive([
+        { href: "/studio", label: "Studio" },
         { href: "/history", label: "History" },
-        { href: "/docs", label: "Docs" },
       ]),
+      rightItems: markActive([{ href: "/", label: "Home" }]),
     };
   }, [variant, pathname]);
 
@@ -65,48 +51,18 @@ export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app
     </Link>
   );
 
-  const rightActions = user ? (
-    <>
-      <span className="rounded-full border border-white/10 bg-[#121214] px-2.5 py-0.5 font-mono text-[11px] text-[#A1A1AA]">
-        {user.credits} credits
-      </span>
-      {variant === "marketing" && (
-        <LiquidButton size="sm" variant="dark" onClick={() => router.push("/workspace")}>
-          Open Workspace
-        </LiquidButton>
-      )}
-      <Button type="button" size="sm" variant="ghost" onClick={() => void handleLogout()}>
-        <LogOut className="h-3.5 w-3.5" />
-        <span>Logout</span>
-      </Button>
-    </>
-  ) : (
-    <>
-      <Link
-        href="/login"
-        className="text-xs font-semibold text-[#A1A1AA] hover:text-white transition-colors whitespace-nowrap"
-      >
-        Login
-      </Link>
-      <LiquidButton size="sm" variant="dark" onClick={() => router.push("/login?next=%2Fworkspace")}>
-        Get Started
-      </LiquidButton>
-    </>
+  const rightActions = (
+    <LiquidButton size="sm" variant="dark" onClick={() => router.push("/studio")}>
+      {variant === "marketing" ? "Open Studio" : "New Model"}
+    </LiquidButton>
   );
 
-  const mobileActions = user ? (
+  const mobileActions = (
     <Link
-      href="/workspace"
+      href="/studio"
       className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#101110]"
     >
-      Workspace
-    </Link>
-  ) : (
-    <Link
-      href="/login"
-      className="rounded-full border border-white/15 bg-[#121214] px-3 py-1 text-xs font-medium text-white"
-    >
-      Login
+      Studio
     </Link>
   );
 

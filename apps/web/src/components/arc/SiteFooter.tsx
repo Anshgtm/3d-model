@@ -34,31 +34,23 @@ const DEFAULT_COLUMNS: SiteFooterColumn[] = [
   {
     title: "Platform",
     links: [
-      { label: "3D Workspace", href: "/workspace" },
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "3D Studio", href: "/studio" },
       { label: "Generation History", href: "/history" },
-      { label: "Create Account", href: "/register" },
     ],
   },
   {
     title: "Resources",
     links: [
-      { label: "Documentation", href: "/docs" },
-      { label: "Sign In", href: "/login" },
-      { label: "Reset Password", href: "/forgot-password" },
       {
         label: "GitHub Repository",
-        href: "https://github.com/Anshgtm/Ad-blocker",
+        href: "https://github.com/Anshgtm/3d-model",
         external: true,
       },
     ],
   },
 ];
 
-const DEFAULT_LEGAL: SiteFooterLink[] = [
-  { label: "Architecture Docs", href: "/docs" },
-  { label: "Open-Source Models", href: "/docs" },
-];
+const DEFAULT_LEGAL: SiteFooterLink[] = [];
 
 function FooterLink({
   link,
@@ -124,7 +116,7 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(function Site
     columns = DEFAULT_COLUMNS,
     legal = DEFAULT_LEGAL,
     socials = [],
-    status = { label: "Self-Hosted CUDA Pipeline", tone: "success", href: "/docs" },
+    status = { label: "Self-Hosted CUDA Pipeline", tone: "success" },
     year = 2026,
     onNavigate,
     className,
