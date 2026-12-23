@@ -19,8 +19,8 @@ export function ScrollProgressBar({ className }: { className?: string }) {
     <motion.div
       aria-hidden="true"
       className={cn(
-        "fixed inset-x-0 top-0 z-50 h-[2px] origin-left pointer-events-none",
-        "bg-gradient-to-r from-[#F97316] via-[#6366F1] to-[#22D3EE]",
+        "fixed inset-x-0 top-0 z-50 h-[1.5px] origin-left pointer-events-none",
+        "bg-white/75",
         className
       )}
       style={{ scaleX }}

@@ -3,7 +3,7 @@
 import { forwardRef } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Box } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import styles from "./site-footer.module.css";
 
@@ -116,7 +116,7 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(function Site
     columns = DEFAULT_COLUMNS,
     legal = DEFAULT_LEGAL,
     socials = [],
-    status = { label: "Self-Hosted CUDA Pipeline", tone: "success" },
+    status = { label: "Self-Hosted Pipeline", tone: "success" },
     year = 2026,
     onNavigate,
     className,
@@ -131,13 +131,13 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(function Site
     />
   );
 
-  const brandWithMark = (
+  const brandWithMark = brand.mark ? (
     <span className={styles.brandRow}>
-      <span className={styles.brandIconWrap}>
-        {brand.mark ?? <Box className="h-3 w-3 text-[#F97316]" />}
-      </span>
+      {brand.mark}
       {brandNode}
     </span>
+  ) : (
+    brandNode
   );
 
   const statusNode =

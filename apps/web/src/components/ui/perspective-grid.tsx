@@ -9,60 +9,11 @@ const getServerSnapshot = () => false;
 
 const TILE_PALETTE = [
   {
-    bg: "rgba(249, 115, 22, 0.38)",
-    border: "rgba(249, 115, 22, 0.85)",
-    restBorder: "rgba(249, 115, 22, 0.24)",
-    ambientBg: "rgba(249, 115, 22, 0.08)",
-    ambientBorder: "rgba(249, 115, 22, 0.38)",
-  },
-  {
-    bg: "rgba(99, 102, 241, 0.38)",
-    border: "rgba(99, 102, 241, 0.85)",
-    restBorder: "rgba(99, 102, 241, 0.24)",
-    ambientBg: "rgba(99, 102, 241, 0.08)",
-    ambientBorder: "rgba(99, 102, 241, 0.38)",
-  },
-  {
-    bg: "rgba(34, 211, 238, 0.36)",
-    border: "rgba(34, 211, 238, 0.82)",
-    restBorder: "rgba(34, 211, 238, 0.22)",
-    ambientBg: "rgba(34, 211, 238, 0.075)",
-    ambientBorder: "rgba(34, 211, 238, 0.36)",
-  },
-  {
-    bg: "rgba(16, 185, 129, 0.36)",
-    border: "rgba(16, 185, 129, 0.82)",
-    restBorder: "rgba(16, 185, 129, 0.22)",
-    ambientBg: "rgba(16, 185, 129, 0.075)",
-    ambientBorder: "rgba(16, 185, 129, 0.36)",
-  },
-  {
-    bg: "rgba(236, 72, 153, 0.36)",
-    border: "rgba(236, 72, 153, 0.82)",
-    restBorder: "rgba(236, 72, 153, 0.22)",
-    ambientBg: "rgba(236, 72, 153, 0.075)",
-    ambientBorder: "rgba(236, 72, 153, 0.36)",
-  },
-  {
-    bg: "rgba(168, 85, 247, 0.38)",
-    border: "rgba(168, 85, 247, 0.85)",
-    restBorder: "rgba(168, 85, 247, 0.24)",
-    ambientBg: "rgba(168, 85, 247, 0.08)",
-    ambientBorder: "rgba(168, 85, 247, 0.38)",
-  },
-  {
-    bg: "rgba(245, 158, 11, 0.36)",
-    border: "rgba(245, 158, 11, 0.82)",
-    restBorder: "rgba(245, 158, 11, 0.22)",
-    ambientBg: "rgba(245, 158, 11, 0.075)",
-    ambientBorder: "rgba(245, 158, 11, 0.36)",
-  },
-  {
-    bg: "rgba(59, 130, 246, 0.38)",
-    border: "rgba(59, 130, 246, 0.85)",
-    restBorder: "rgba(59, 130, 246, 0.24)",
-    ambientBg: "rgba(59, 130, 246, 0.08)",
-    ambientBorder: "rgba(59, 130, 246, 0.38)",
+    bg: "rgba(255, 255, 255, 0.08)",
+    border: "rgba(255, 255, 255, 0.24)",
+    restBorder: "rgba(255, 255, 255, 0.045)",
+    ambientBg: "rgba(255, 255, 255, 0.02)",
+    ambientBorder: "rgba(255, 255, 255, 0.09)",
   },
 ] as const;
 
@@ -89,15 +40,14 @@ export function PerspectiveGrid({
     getServerSnapshot
   );
 
-  // Memoize tiles with deterministic multi-color assignments
+  // Memoize tiles with subtle monochrome architectural hairline grid
   const tiles = useMemo(
     () =>
       Array.from({ length: gridSize * gridSize }, (_, i) => {
         const row = Math.floor(i / gridSize);
         const col = i % gridSize;
-        const colorIndex = (col * 5 + row * 3 + (col ^ row)) % TILE_PALETTE.length;
-        const palette = TILE_PALETTE[colorIndex]!;
-        const isAmbient = (col * 17 + row * 31) % 13 === 0;
+        const palette = TILE_PALETTE[0]!;
+        const isAmbient = (col * 17 + row * 31) % 19 === 0;
         return {
           palette,
           isAmbient,
