@@ -144,9 +144,9 @@ export function NotchNavbar({
               </svg>
             </div>
 
-            <div className="relative flex h-full w-full items-end justify-between gap-4 px-3 pb-2.5 md:px-6">
+            <div className="relative flex h-full w-full items-center justify-between gap-4 px-3 md:px-6">
               {/* Desktop Left Nav */}
-              <nav aria-label="Primary left" className="hidden md:flex items-center gap-6 mb-1 shrink-0">
+              <nav aria-label="Primary left" className="hidden md:flex items-center gap-6 shrink-0">
                 {leftItems.map((item) => (
                   <NotchNavLink key={item.href} {...item} />
                 ))}
@@ -155,7 +155,7 @@ export function NotchNavbar({
               {/* Mobile Menu Button */}
               <button
                 type="button"
-                className="md:hidden mb-0.5 rounded-md p-1 text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                className="md:hidden rounded-md p-1 text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
                 onClick={() => setIsMobileMenuOpen((v) => !v)}
                 aria-label="Toggle navigation menu"
               >
@@ -163,11 +163,11 @@ export function NotchNavbar({
               </button>
 
               {/* Center Brand Logo */}
-              <div className="mx-2 flex shrink-0 items-center justify-center mb-0.5 md:mx-4">
+              <div className="mx-2 flex shrink-0 items-center justify-center md:mx-4">
                 {logo}
               </div>
 
-              {/* Desktop Right Nav + Auth */}
+              {/* Desktop Right Nav + Actions */}
               <nav aria-label="Primary right" className="hidden md:flex items-center gap-5 shrink-0">
                 {rightItems.map((item) => (
                   <NotchNavLink key={item.href} {...item} />
@@ -181,7 +181,7 @@ export function NotchNavbar({
               </nav>
 
               {/* Mobile Right Quick Action */}
-              <div className="flex items-center gap-2 md:hidden mb-0.5">
+              <div className="flex items-center gap-2 md:hidden">
                 {mobileActions}
               </div>
             </div>

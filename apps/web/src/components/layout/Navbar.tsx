@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo } from "react";
-import { Box } from "lucide-react";
 import { NotchNavbar, type NotchNavItem } from "@/components/vengeance/NotchNavbar";
-import { LiquidButton } from "@/components/ui/liquid-button";
 
 export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app" }) {
   const pathname = usePathname();
@@ -29,7 +27,7 @@ export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app
           { href: "/", label: "Home" },
           { href: "/#studio-dock", label: "Preview" },
         ]),
-        rightItems: markActive([{ href: "/#capabilities", label: "Showcase" }]),
+        rightItems: markActive([{ href: "/#capabilities", label: "Work" }]),
       };
     }
 
@@ -43,24 +41,28 @@ export function Navbar({ variant = "marketing" }: { variant?: "marketing" | "app
   }, [variant, pathname]);
 
   const logo = (
-    <Link href="/" className="flex items-center gap-2 text-[#F5F5F0] group">
-      <div className="flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-[#08080A] transition-transform group-hover:scale-105">
-        <Box className="h-3.5 w-3.5 text-[#F97316]" />
-      </div>
-      <span className="text-sm font-bold tracking-tight text-white">MeshForge</span>
+    <Link
+      href="/"
+      className="text-sm font-extrabold tracking-tight text-white transition-opacity hover:opacity-80 whitespace-nowrap"
+    >
+      MeshForge
     </Link>
   );
 
   const rightActions = (
-    <LiquidButton size="sm" variant="dark" onClick={() => router.push("/studio")}>
-      {variant === "marketing" ? "Open Studio" : "New Model"}
-    </LiquidButton>
+    <button
+      type="button"
+      onClick={() => router.push("/studio")}
+      className="inline-flex h-8 items-center justify-center rounded-md bg-[#F5F5F0] px-3.5 text-xs font-bold text-[#08090B] transition-colors hover:bg-white cursor-pointer whitespace-nowrap"
+    >
+      {variant === "marketing" ? "Create a 3D model" : "New Model"}
+    </button>
   );
 
   const mobileActions = (
     <Link
       href="/studio"
-      className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#101110]"
+      className="rounded-md bg-[#F5F5F0] px-3 py-1 text-xs font-bold text-[#08090B] whitespace-nowrap"
     >
       Studio
     </Link>

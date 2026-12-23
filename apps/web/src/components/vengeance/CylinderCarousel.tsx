@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { CornerTicks } from "@/components/ui/corner-ticks";
 import { cn } from "@/lib/utils";
 
 export interface CylinderCarouselImage {
@@ -99,7 +100,7 @@ export function CylinderCarousel({
               <div
                 key={`${image.src}-${index}`}
                 className={cn(
-                  "group absolute inset-0 overflow-hidden rounded-xl border border-white/15 bg-[#08090D]/95 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9)] transition-colors duration-200 hover:border-white/35",
+                  "group absolute inset-0 overflow-hidden border border-white/15 bg-[#08090B] transition-colors duration-200 hover:border-white/40",
                   cardClassName
                 )}
                 style={{
@@ -107,6 +108,7 @@ export function CylinderCarousel({
                   backfaceVisibility: "visible",
                 }}
               >
+                <CornerTicks className="z-20 border-white/35" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={image.src}
