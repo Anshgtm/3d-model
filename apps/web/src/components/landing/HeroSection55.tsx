@@ -32,7 +32,7 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
   const subjectY = useTransform(scrollYProgress, [0, 1], [24, -14]);
 
   return (
-    <section className="relative overflow-hidden bg-transparent pointer-events-none">
+    <section className="relative isolate overflow-hidden bg-transparent pointer-events-none">
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-12 pb-8 sm:px-6 sm:pt-14 sm:pb-12">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center pointer-events-auto">
           <h1 className="mx-auto w-full text-balance text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[78px] lg:leading-[1.03]">

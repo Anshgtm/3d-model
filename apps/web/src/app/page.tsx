@@ -6,7 +6,7 @@ import { HeroSection55 } from "@/components/landing/HeroSection55";
 import { HeroStudioDock } from "@/components/landing/HeroStudioDock";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollProgressBar, ScrollReveal } from "@/components/reactbits/ScrollReveal";
-import { PerspectiveGrid } from "@/components/ui/perspective-grid";
+import { KineticGrid } from "@/components/ui/kinetic-grid";
 import {
   CylinderCarousel,
   type CylinderCarouselImage,
@@ -42,14 +42,7 @@ export default function HomePage() {
     <div className="relative min-h-screen bg-black text-[#F5F5F5]">
       <ScrollProgressBar />
 
-      {/* Global 3D Perspective Grid Background */}
-      <div className="fixed inset-0 z-0">
-        <PerspectiveGrid
-          gridSize={22}
-          fadeRadius={92}
-          className="bg-black dark:bg-black dark:[--fade-stop:#000000]"
-        />
-      </div>
+      <KineticGrid />
 
       <div className="relative z-10 pointer-events-none">
         <Navbar variant="marketing" />
