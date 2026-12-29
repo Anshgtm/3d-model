@@ -1,0 +1,410 @@
+{
+  "Productivity": [
+    {
+      "title": "Linear",
+      "description": "Create, search and modify your issues without leaving your keyboard.",
+      "href": "https://www.raycast.com/linear/linear",
+      "style": "background:linear-gradient(138deg, rgba(32, 35, 91, 0.70) 22.00%, rgba(7, 9, 33, 0.70) 82.00%);box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 0px 20px 3px rgba(7, 13, 79, 0.05) , 0px 0px 40px 20px rgba(7, 13, 79, 0.05) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-0.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-1.webp"
+      ]
+    },
+    {
+      "title": "Google Translate",
+      "description": "Use Google Translate to effortlessly translate into multiple languages",
+      "href": "https://www.raycast.com/gebeto/translate",
+      "style": "background:radial-gradient(94.21% 78.40% at 50.00% 29.91%, rgba(43, 94, 180, 0.70), rgba(13, 16, 35, 0.42));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 0px 20px 3px rgba(7, 13, 79, 0.10) , 0px 0px 40px 20px rgba(85, 0, 98, 0.10) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-2.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-3.webp"
+      ]
+    },
+    {
+      "title": "Spotify",
+      "description": "Search for music and podcasts, browse your library, and control playback.",
+      "href": "https://www.raycast.com/mattisssa/spotify-player",
+      "style": "background:radial-gradient(30.00% 40.00% at 52.00% 36.91%, rgba(13, 110, 48, 1.00), rgba(8, 53, 24, 1.00));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 0px 20px 3px rgba(46, 212, 105, 0.05) , 0px 0px 40px 20px rgba(46, 212, 105, 0.05) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-4.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-5.webp"
+      ]
+    },
+    {
+      "title": "Arc",
+      "description": "Navigate your open tabs or search through your browser history.",
+      "href": "https://www.raycast.com/the-browser-company/arc",
+      "style": "background:radial-gradient(94.21% 78.40% at 50.00% 29.91%, rgba(39, 61, 180, 0.70), rgba(15, 9, 38, 0.40));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 0px 20px 3px rgba(7, 13, 79, 0.10) , 0px 0px 40px 20px rgba(85, 0, 98, 0.10) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-6.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-7.webp"
+      ]
+    },
+    {
+      "title": "TinyPNG",
+      "description": "Compress the selected images in Finder with TinyPNG.",
+      "href": "https://www.raycast.com/kawamataryo/tinypng",
+      "style": "background:radial-gradient(84.35% 70.19% at 50.00% 38.11%, rgba(2, 96, 101, 0.57), rgba(5, 136, 178, 0.06));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 30px 50px 0px rgba(0, 0, 0, 0.40) , 0px 4px 24px 0px rgba(3, 122, 129, 0.09) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-8.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-9.webp"
+      ]
+    },
+    {
+      "title": "1Password",
+      "description": "Easily grab any password or credential from your 1Password vaults.",
+      "href": "https://www.raycast.com/khasbilegt/1password",
+      "style": "background:radial-gradient(90.35% 49.25% at 50.00% 59.06%, rgba(2, 61, 114, 0.70), rgba(5, 11, 28, 0.42));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 30px 50px 0px rgba(0, 0, 0, 0.40) , 0px 4px 24px 0px rgba(3, 30, 129, 0.09) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-10.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-11.webp"
+      ]
+    },
+    {
+      "title": "JIRA",
+      "description": "Manage your JIRA issues and sprints without leaving your keyboard.",
+      "href": "https://www.raycast.com/raycast/jira",
+      "style": "background:radial-gradient(84.60% 73.49% at 50.00% 26.51%, rgba(4, 63, 150, 0.70), rgba(6, 18, 37, 0.25));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 30px 50px 0px rgba(0, 0, 0, 0.40) , 0px 4px 24px 0px rgba(3, 15, 129, 0.09) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-12.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-13.webp"
+      ]
+    },
+    {
+      "title": "Slack",
+      "description": "Set your presence, see unread messages and search your chats.",
+      "href": "https://www.raycast.com/mommertf/slack",
+      "style": "background:radial-gradient(99.74% 100.00% at 50.00% 0.00%, rgba(74, 21, 75, 0.70), rgba(29, 5, 29, 0.42));box-shadow:0px 30px 50px 0px rgba(0, 0, 0, 0.50) , 0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 0px 20px 3px rgba(79, 7, 59, 0.10) , 0px 0px 40px 20px rgba(85, 0, 98, 0.10) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-14.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-15.webp"
+      ]
+    },
+    {
+      "title": "Zoom",
+      "description": "See your upcoming calls and jump straight into them from Raycast.",
+      "href": "https://www.raycast.com/raycast/zoom",
+      "style": "background:radial-gradient(94.21% 78.40% at 50.00% 29.91%, rgba(4, 63, 150, 0.70), rgba(5, 9, 29, 0.42));box-shadow:0px 30px 50px 0px rgba(0, 0, 0, 0.50) , 0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 0px 20px 3px rgba(7, 13, 79, 0.10) , 0px 0px 40px 20px rgba(85, 0, 98, 0.10) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-16.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-17.webp"
+      ]
+    },
+    {
+      "title": "Timers",
+      "description": "Start stopwatches and timers to keep track of your daily tasks. ",
+      "href": "https://www.raycast.com/ThatNerd/timers",
+      "style": "background:radial-gradient(94.21% 78.40% at 50.00% 29.91%, rgba(4, 62, 150, 0.70), rgba(16, 0, 43, 0.16));box-shadow:0px 30px 50px 0px rgba(0, 0, 0, 0.40) , 0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 4px 24px 0px rgba(3, 15, 129, 0.09) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-18.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-19.webp"
+      ]
+    },
+    {
+      "title": "Pomodoro",
+      "description": "Control pomodoro timers and see the current interval in the menu bar.",
+      "href": "https://www.raycast.com/asubbotin/pomodoro",
+      "style": "background:radial-gradient(86.88% 75.47% at 50.00% 24.53%, rgba(82, 48, 145, 0.70), rgba(26, 11, 51, 0.14));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 30px 50px 0px rgba(0, 0, 0, 0.40) , 0px 4px 24px 0px rgba(51, 3, 129, 0.09) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-20.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-21.webp"
+      ]
+    },
+    {
+      "title": "Notion",
+      "description": "The fastest way to search and create Notion pages.",
+      "href": "https://www.raycast.com/notion/notion",
+      "style": "background:radial-gradient(126.42% 76.60% at 50.00% 32.26%, rgba(84, 95, 102, 0.70), rgba(0, 36, 69, 0.13));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 0px 20px 3px rgba(7, 13, 79, 0.10) , 0px 0px 40px 20px rgba(7, 40, 79, 0.10) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-22.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-23.webp"
+      ]
+    },
+    {
+      "title": "Todoist",
+      "description": "Check your Todoist tasks and quickly create new ones",
+      "href": "https://www.raycast.com/doist/todoist",
+      "style": "background:radial-gradient(126.42% 76.60% at 50.00% 32.26%, rgba(84, 95, 102, 0.70), rgba(0, 36, 69, 0.13));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 0px 20px 3px rgba(7, 13, 79, 0.10) , 0px 0px 40px 20px rgba(7, 40, 79, 0.10) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-24.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-25.webp"
+      ]
+    },
+    {
+      "title": "Google Search",
+      "description": "Need to know something fast? Google it straight from Raycast.",
+      "href": "https://www.raycast.com/mblode/google-search",
+      "style": "background:radial-gradient(84.60% 73.49% at 50.00% 26.51%, rgba(4, 63, 150, 0.70), rgba(6, 18, 37, 0.25));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 30px 50px 0px rgba(0, 0, 0, 0.40) , 0px 4px 24px 0px rgba(3, 15, 129, 0.09) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-26.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-27.webp"
+      ]
+    },
+    {
+      "title": "Obsidian",
+      "description": "Capture information, manage tasks and pin notes to your menu bar.",
+      "href": "https://www.raycast.com/marcjulian/obsidian",
+      "style": "background:radial-gradient(86.88% 75.47% at 50.00% 24.53%, rgba(82, 48, 145, 0.70), rgba(26, 11, 51, 0.14));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 30px 50px 0px rgba(0, 0, 0, 0.40) , 0px 4px 24px 0px rgba(51, 3, 129, 0.09) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-28.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-29.webp"
+      ]
+    },
+    {
+      "title": "Google Chrome",
+      "description": "Search open tabs, bookmarks and history in Google Chrome.",
+      "href": "https://www.raycast.com/Codely/google-chrome",
+      "style": "background:radial-gradient(84.60% 73.49% at 50.00% 26.51%, rgba(4, 63, 150, 0.70), rgba(6, 18, 37, 0.25));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 30px 50px 0px rgba(0, 0, 0, 0.40) , 0px 4px 24px 0px rgba(3, 15, 129, 0.09) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-30.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-31.webp"
+      ]
+    },
+    {
+      "title": "CleanShot X",
+      "description": "Trigger CleanShot X screen captures right from your keyboard.",
+      "href": "https://www.raycast.com/Aayush9029/cleanshotx",
+      "style": "background:radial-gradient(181.77% 70.19% at 50.00% 38.11%, rgba(3, 91, 155, 0.70), rgba(0, 69, 150, 0.03));box-shadow:0px 1px 0px 0px rgba(255, 255, 255, 0.10) inset, 0px 30px 50px 0px rgba(0, 0, 0, 0.40) , 0px 4px 24px 0px rgba(3, 23, 129, 0.09) , 0 0 0 1px rgba(255, 255, 255, 0.06) inset",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-32.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-33.webp"
+      ]
+    }
+  ],
+  "Engineering": [
+    {
+      "title": "Linear",
+      "description": "Create, search and modify your issues without leaving your keyboard.",
+      "href": "https://www.raycast.com/linear/linear",
+      "style": "background: linear-gradient(138deg, rgba(32, 35, 91, 0.7) 22%, rgba(7, 9, 33, 0.7) 82%); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(7, 13, 79, 0.05) 0px 0px 20px 3px, rgba(7, 13, 79, 0.05) 0px 0px 40px 20px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-0.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-1.webp"
+      ]
+    },
+    {
+      "title": "Color Picker",
+      "description": "Pick and save colors from anywhere and access them from the menu bar.",
+      "href": "https://www.raycast.com/thomas/color-picker",
+      "style": "background: radial-gradient(215.15% 78.4% at 50% 29.91%, rgba(170, 12, 155, 0.7), rgba(0, 0, 0, 0)); box-shadow: rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(129, 3, 124, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-34.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-35.webp"
+      ]
+    },
+    {
+      "title": "Kill Process",
+      "description": "See a list of all running processes and kill off any misbehaving ones.",
+      "href": "https://www.raycast.com/rolandleth/kill-process",
+      "style": "background: radial-gradient(123.97% 75.85% at 50% 24.15%, rgba(119, 78, 0, 0.7), rgba(51, 23, 17, 0.22)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(129, 56, 3, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-36.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-37.webp"
+      ]
+    },
+    {
+      "title": "Visual Studio Code",
+      "description": "Search and open recent projects, handle extensions and commands.",
+      "href": "https://www.raycast.com/thomas/visual-studio-code",
+      "style": "background: radial-gradient(225.75% 87.17% at 47.21% 21.04%, rgba(2, 87, 145, 0.7), rgba(8, 9, 18, 0)); box-shadow: rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(3, 30, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-38.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-39.webp"
+      ]
+    },
+    {
+      "title": "Github",
+      "description": "Work with issues, pull requests and see your notifications in the menu bar.",
+      "href": "https://www.raycast.com/raycast/github",
+      "style": "background: radial-gradient(86.88% 75.47% at 50% 24.53%, rgba(82, 48, 145, 0.7), rgba(26, 11, 51, 0.14)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(51, 3, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-40.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-41.webp"
+      ]
+    },
+    {
+      "title": "Tailwind CSS",
+      "description": "Search and insert Tailwind utilities or hop straight into the documentation.",
+      "href": "https://www.raycast.com/vimtor/tailwindcss",
+      "style": "background: radial-gradient(225.75% 87.17% at 47.21% 21.04%, rgba(2, 111, 145, 0.7), rgba(8, 9, 18, 0)); box-shadow: rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(3, 30, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-42.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-43.webp"
+      ]
+    },
+    {
+      "title": "Format JSON",
+      "description": "Quickly parse or format some JSON straight from your clipboard.",
+      "href": "https://www.raycast.com/destiner/json-format",
+      "style": "background: radial-gradient(86.88% 75.47% at 50% 24.53%, rgba(82, 48, 145, 0.7), rgba(26, 11, 51, 0.14)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(51, 3, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-44.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-45.webp"
+      ]
+    },
+    {
+      "title": "Warp",
+      "description": "Navigate Warp tabs and windows and launch configurations.",
+      "href": "https://www.raycast.com/warpdotdev/warp",
+      "style": "background: radial-gradient(225.85% 78.4% at 50% 29.91%, rgba(10, 77, 77, 0.7), rgba(5, 12, 29, 0.12)); box-shadow: rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(3, 122, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-46.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-47.webp"
+      ]
+    }
+  ],
+  "Design": [
+    {
+      "title": "Color Picker",
+      "description": "Pick and save colors from anywhere and access them from the menu bar.",
+      "href": "https://www.raycast.com/thomas/color-picker",
+      "style": "background: radial-gradient(215.15% 78.4% at 50% 29.91%, rgba(170, 12, 155, 0.7), rgba(0, 0, 0, 0)); box-shadow: rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(129, 3, 124, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-34.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-35.webp"
+      ]
+    },
+    {
+      "title": "TinyPNG",
+      "description": "Compress the selected images in Finder with TinyPNG.",
+      "href": "https://www.raycast.com/kawamataryo/tinypng",
+      "style": "background: radial-gradient(84.35% 70.19% at 50% 38.11%, rgba(2, 96, 101, 0.57), rgba(5, 136, 178, 0.06)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(3, 122, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-8.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-9.webp"
+      ]
+    },
+    {
+      "title": "Lorem Ipsum",
+      "description": "Generate placeholder content and copy it to your clipboard.",
+      "href": "https://www.raycast.com/AntonNiklasson/lorem-ipsum",
+      "style": "background: radial-gradient(225.85% 78.4% at 50% 29.91%, rgba(10, 77, 77, 0.7), rgba(5, 12, 29, 0.12)); box-shadow: rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(3, 122, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-48.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-49.webp"
+      ]
+    },
+    {
+      "title": "Image Modification",
+      "description": "Filter, transform and convert images from your selection or clipboard.",
+      "href": "https://www.raycast.com/HelloImSteven/sips",
+      "style": "background: radial-gradient(117.25% 78.4% at 50% 29.91%, rgba(131, 52, 151, 0.7), rgba(0, 6, 154, 0.09)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(104, 3, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-50.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-51.webp"
+      ]
+    },
+    {
+      "title": "Ruler",
+      "description": "Measure on-screen distances by drawing lines between points.",
+      "href": "https://www.raycast.com/anwarulislam/ruler",
+      "style": "background: radial-gradient(181.77% 70.19% at 50% 38.11%, rgba(3, 119, 155, 0.7), rgba(0, 69, 150, 0.11)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(7, 53, 79, 0.1) 0px 0px 20px 3px, rgba(0, 39, 98, 0.1) 0px 0px 40px 20px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-52.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-53.webp"
+      ]
+    },
+    {
+      "title": "CleanShot X",
+      "description": "Trigger CleanShot X screen captures right from your keyboard.",
+      "href": "https://www.raycast.com/Aayush9029/cleanshotx",
+      "style": "background: radial-gradient(181.77% 70.19% at 50% 38.11%, rgba(3, 91, 155, 0.7), rgba(0, 69, 150, 0.03)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(3, 23, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-32.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-33.webp"
+      ]
+    },
+    {
+      "title": "Figma File Search",
+      "description": "Quickly open a Figma file from anywhere on your Mac.",
+      "href": "https://www.raycast.com/michaelschultz/figma-files-raycast-extension",
+      "style": "background: radial-gradient(92.33% 55.94% at 50% 44.06%, rgba(25, 41, 53, 0.7), rgba(18, 25, 34, 0.07)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(3, 123, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-54.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-55.webp"
+      ]
+    }
+  ],
+  "Writing": [
+    {
+      "title": "Google Translate",
+      "description": "Use Google Translate to effortlessly translate into multiple languages",
+      "href": "https://www.raycast.com/gebeto/translate",
+      "style": "background: radial-gradient(94.21% 78.4% at 50% 29.91%, rgba(43, 94, 180, 0.7), rgba(13, 16, 35, 0.42)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(7, 13, 79, 0.1) 0px 0px 20px 3px, rgba(85, 0, 98, 0.1) 0px 0px 40px 20px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-2.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-3.webp"
+      ]
+    },
+    {
+      "title": "Arc",
+      "description": "Navigate your open tabs or search through your browser history.",
+      "href": "https://www.raycast.com/the-browser-company/arc",
+      "style": "background: radial-gradient(94.21% 78.4% at 50% 29.91%, rgba(39, 61, 180, 0.7), rgba(15, 9, 38, 0.4)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(7, 13, 79, 0.1) 0px 0px 20px 3px, rgba(85, 0, 98, 0.1) 0px 0px 40px 20px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-6.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-7.webp"
+      ]
+    },
+    {
+      "title": "Notion",
+      "description": "The fastest way to search and create Notion pages.",
+      "href": "https://www.raycast.com/notion/notion",
+      "style": "background: radial-gradient(126.42% 76.6% at 50% 32.26%, rgba(84, 95, 102, 0.7), rgba(0, 36, 69, 0.13)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(7, 13, 79, 0.1) 0px 0px 20px 3px, rgba(7, 40, 79, 0.1) 0px 0px 40px 20px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-22.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-23.webp"
+      ]
+    },
+    {
+      "title": "Todoist",
+      "description": "Check your Todoist tasks and quickly create new ones",
+      "href": "https://www.raycast.com/doist/todoist",
+      "style": "background: radial-gradient(126.42% 76.6% at 50% 32.26%, rgba(84, 95, 102, 0.7), rgba(0, 36, 69, 0.13)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(7, 13, 79, 0.1) 0px 0px 20px 3px, rgba(7, 40, 79, 0.1) 0px 0px 40px 20px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-24.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-25.webp"
+      ]
+    },
+    {
+      "title": "Google Search",
+      "description": "Need to know something fast? Google it straight from Raycast.",
+      "href": "https://www.raycast.com/mblode/google-search",
+      "style": "background: radial-gradient(84.6% 73.49% at 50% 26.51%, rgba(4, 63, 150, 0.7), rgba(6, 18, 37, 0.25)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(3, 15, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-26.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-27.webp"
+      ]
+    },
+    {
+      "title": "Obsidian",
+      "description": "Capture information, manage tasks and pin notes to your menu bar.",
+      "href": "https://www.raycast.com/marcjulian/obsidian",
+      "style": "background: radial-gradient(86.88% 75.47% at 50% 24.53%, rgba(82, 48, 145, 0.7), rgba(26, 11, 51, 0.14)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(51, 3, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-28.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-29.webp"
+      ]
+    },
+    {
+      "title": "Google Chrome",
+      "description": "Search open tabs, bookmarks and history in Google Chrome.",
+      "href": "https://www.raycast.com/Codely/google-chrome",
+      "style": "background: radial-gradient(84.6% 73.49% at 50% 26.51%, rgba(4, 63, 150, 0.7), rgba(6, 18, 37, 0.25)); box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(3, 15, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-30.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-31.webp"
+      ]
+    },
+    {
+      "title": "Lorem Ipsum",
+      "description": "Generate placeholder content and copy it to your clipboard.",
+      "href": "https://www.raycast.com/AntonNiklasson/lorem-ipsum",
+      "style": "background: radial-gradient(225.85% 78.4% at 50% 29.91%, rgba(10, 77, 77, 0.7), rgba(5, 12, 29, 0.12)); box-shadow: rgba(0, 0, 0, 0.4) 0px 30px 50px 0px, rgba(3, 122, 129, 0.09) 0px 4px 24px 0px, rgba(255, 255, 255, 0.1) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px inset;",
+      "images": [
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-48.webp",
+        "https://assets.21st.dev/42nd/studio/51998f6f73f1e9141a550ed633b1d82cca81417ef319b085cb0f62db472a360a/assets/asset-49.webp"
+      ]
+    }
+  ]
+}

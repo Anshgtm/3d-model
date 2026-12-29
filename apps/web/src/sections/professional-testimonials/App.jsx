@@ -1,0 +1,20 @@
+"use client";
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import people from './testimonials.json';
+
+// Distances are measured from the editable profile cards, so names can be changed freely.
+export default function App(){
+ const [position,setPosition]=useState(24),[shown,setShown]=useState(0),[fading,setFading]=useState(false),[offset,setOffset]=useState(0),[ready,setReady]=useState(false),[drag,setDrag]=useState(0);
+ const viewport=useRef(),track=useRef(),section=useRef(),gesture=useRef(),stopped=useRef(false),visible=useRef(true),pos=useRef(position),timer=useRef(),fadeTimer=useRef();
+ const active=((position%24)+24)%24;
+ const choose=(value)=>{setPosition(value);};
+ useLayoutEffect(()=>{pos.current=position;const card=track.current?.children[position];if(card){setOffset(viewport.current.clientWidth/2-card.offsetLeft-card.offsetWidth/2);}},[position]);
+ useEffect(()=>{const resize=()=>{const c=track.current.children[pos.current];setOffset(viewport.current.clientWidth/2-c.offsetLeft-c.offsetWidth/2)};document.fonts.ready.then(()=>{resize();setReady(true)});window.addEventListener('resize',resize);return()=>window.removeEventListener('resize',resize)},[]);
+ useEffect(()=>{if(active===shown)return;setFading(true);clearTimeout(fadeTimer.current);fadeTimer.current=setTimeout(()=>{setShown(active);setFading(false)},300);return()=>clearTimeout(fadeTimer.current)},[active]);
+ useEffect(()=>{const ob=new IntersectionObserver(([e])=>{visible.current=e.isIntersecting;if(e.isIntersecting)stopped.current=false},{threshold:0});ob.observe(section.current);timer.current=setInterval(()=>{if(visible.current&&!stopped.current)setPosition(p=>p+1)},10000);return()=>{ob.disconnect();clearInterval(timer.current)}},[]);
+ const settle=()=>{if(position<24||position>=48){setReady(false);setPosition(24+active);requestAnimationFrame(()=>requestAnimationFrame(()=>setReady(true)))}};
+ function down(e){if(e.button!==0)return;stopped.current=true;gesture.current={x:e.clientX,delta:0};viewport.current.setPointerCapture(e.pointerId)}
+ function move(e){if(!gesture.current)return;gesture.current.delta=e.clientX-gesture.current.x;setDrag(gesture.current.delta)}
+ function up(e){const g=gesture.current;if(!g)return;gesture.current=null;setDrag(0);if(Math.abs(g.delta)>5){const center=viewport.current.clientWidth/2;const cards=[...track.current.children];let best=position,dist=Infinity;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2+offset+g.delta-center);if(d<dist){dist=d;best=i}});choose(best)}else{const card=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-index]');if(card)choose(Number(card.dataset.index))}}
+ return <main ref={section} className="professionals" aria-label="Professional testimonials"><div className="sectionTitle"><h2>Built for professionals like you.</h2><p>Used by seriously productive people.</p></div><div ref={viewport} className="embla" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={()=>{gesture.current=null;setDrag(0)}} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){stopped.current=true;choose(position+(e.key==='ArrowRight'?1:-1));e.preventDefault()}}}><div ref={track} className="embla__container" onTransitionEnd={settle} style={{transform:`translate3d(${offset+drag}px,0,0)`,transition:ready&&!gesture.current?'transform 750ms cubic-bezier(.16,1,.3,1)':'none'}}>{Array.from({length:72},(_,i)=>{const person=people[i%24];return <div role="button" tabIndex={i===position?0:-1} aria-pressed={i===position} aria-label={person.name} className={`embla__slide card ${i===position?'active':''}`} data-index={i} key={i} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){stopped.current=true;choose(i);e.preventDefault()}}}><img draggable="false" className="avatar" src={person.avatar} alt={person.name}/><div className="name">{person.name}<span className="username">{person.user}</span></div><span className="title">{person.title}</span></div>})}</div></div><div className={`testimonial ${people[shown].noHighlight?'noHighlight':''} ${fading?'fading':''}`} dangerouslySetInnerHTML={{__html:people[shown].html}}/></main>
+}

@@ -1,0 +1,58 @@
+/* scoped-by-adapt-script */
+
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/c3af9417caf9ec6ddb526c00df0c1d6d2f11957eb8f3dc85a5c1c8fb53774e6d/assets/inter.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+
+@font-face{font-family:GeistMono;src:url('https://assets.21st.dev/42nd/studio/c3af9417caf9ec6ddb526c00df0c1d6d2f11957eb8f3dc85a5c1c8fb53774e6d/assets/mono.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+@keyframes newsletter-subscription-enter{from{opacity:0;transform:translateY(-1em)}to{opacity:1;transform:translateY(0)}}
+
+/* Restore browser defaults stripped by Tailwind preflight inside wrapper */
+:where(.newsletter-subscription-root) :where(ol, ul) { list-style: revert; margin: revert; padding: revert; }
+:where(.newsletter-subscription-root) :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, pre) { margin: revert; font-size: revert; font-weight: revert; }
+:where(.newsletter-subscription-root) :where(img, svg, video, canvas) { max-width: revert; height: revert; }
+:where(.newsletter-subscription-root) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.newsletter-subscription-root { isolation: isolate; position: relative; }
+
+@scope (.newsletter-subscription-root) {
+*{box-sizing:border-box}
+:scope{margin:0;background:#08090a;color:#fff;font-family:Inter,sans-serif}
+button, input{font-family:inherit}
+h1, p{margin:0}
+.section{min-height:283px;padding:34px 24px 64px;background:#08090a}
+.newsletter{max-width:1064px;margin:0 auto;width:100%;border-top:1px solid #1d1d20;padding:48px 24px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px;color:#9c9c9d;font-size:14px;font-weight:500;line-height:22.4px;letter-spacing:.2px}
+.intro{max-width:260px}
+.intro h1{font-size:14px;font-weight:500;line-height:22.4px;color:#fff}
+.subscription-form{width:430px;max-width:430px;display:grid;grid-template-columns:2fr 1fr;gap:16px;color:#fff6}
+.field{position:relative}
+.email{width:100%;height:42px;padding:8px 12px;border:1px solid #ffffff0d;border-radius:8px;background:#ffffff0d;color:#fff;font-size:14px;font-weight:500;letter-spacing:.2px;outline:none;transition:color .3s,border .3s}
+.email::placeholder{color:#737374;transition:color .3s}
+.email:hover{border-color:#ffffff40}
+.email:focus{border-color:#fff6}
+.email.invalid{border-color:#833637}
+.error{position:absolute;bottom:100%;font:500 12px/22.4px GeistMono,monospace;letter-spacing:.2px;color:#ff6363;animation:newsletter-subscription-enter .3s ease-in-out}
+.submit-wrap{position:relative;z-index:2}
+button{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;width:100%;height:42px;padding:8px 12px;color:#000;background:#ffffffe6;opacity:.9;border:1px solid #ffffff0d;border-radius:8px;font-size:14px;font-weight:500;line-height:20px;letter-spacing:.2px;transition:color .3s ease-in-out,background-color .3s ease-in-out,transform .1s ease-in-out;cursor:pointer}
+button:active{transform:scale(.98)}
+button:focus{background:#fff;outline:0}
+.glow{position:absolute;top:0;left:0;right:0;z-index:0;width:100%;height:75%;border-radius:6px;filter:blur(32px);background:conic-gradient(from 136.95deg,#0294fe -55.68deg,#ff2136 113.23deg,#9b4dff 195deg,#0294fe 304.32deg,#ff2136 473.23deg);opacity:0;transition:opacity .3s ease-in-out;pointer-events:none}
+button:hover+.glow, button:focus+.glow{opacity:.8}
+.consent{grid-column:span 2;font-size:12px;line-height:18px;font-weight:400;letter-spacing:.4px;min-height:54px}
+.consent a{color:inherit;text-decoration:none}
+.demo-message{grid-column:span 2;font-size:12px;color:#59d499;line-height:18px}
+@media(max-width:839px){.subscription-form{grid-template-columns:1fr}
+.consent, .demo-message{grid-column:1}
+button{font-size:16px}}
+@media(max-width:719px){.newsletter{flex-direction:column;align-items:center}
+.subscription-form{width:100%}
+.section{padding-left:24px;padding-right:24px}
+.intro{width:100%}
+.consent{min-height:0}}
+@media(max-width:480px){.email{font-size:16px}}
+@media(max-width:719px){.section{padding-left:0;padding-right:0}
+.newsletter{align-items:flex-start}
+.intro{width:auto}
+.subscription-form{max-width:430px}
+.consent{min-height:72px}}
+:scope{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+}
+
