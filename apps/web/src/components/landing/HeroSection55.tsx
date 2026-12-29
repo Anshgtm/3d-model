@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
+import { HeroShaderBackground } from "@/components/ui/hero-shader-background";
 import { MorphText } from "@/components/ui/morph-text";
 import { type SampleAsset } from "@/lib/sample-catalog";
 import { useWorkspaceStore } from "@/stores/workspace-store";
@@ -11,8 +12,8 @@ export interface HeroSection55Props {
 }
 
 /**
- * Centered editorial hero over the monochrome perspective grid:
- * balanced headline, restrained copy, flat primary CTAs, and honest slot readout.
+ * Centered editorial hero over the cursor-reactive shader background:
+ * balanced headline, restrained copy, and flat primary CTAs.
  */
 export function HeroSection55({ activeSample }: HeroSection55Props) {
   const router = useRouter();
@@ -20,7 +21,8 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
   const { setMode, setPreviewModel } = useWorkspaceStore();
 
   return (
-    <section className="relative overflow-hidden bg-transparent pointer-events-none">
+    <section className="relative isolate overflow-hidden bg-transparent pointer-events-none">
+      <HeroShaderBackground />
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-12 pb-8 sm:px-6 sm:pt-14 sm:pb-10 lg:pb-12">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center pointer-events-auto">
           <h1 className="mx-auto w-full text-balance text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[78px] lg:leading-[1.03]">
@@ -78,7 +80,7 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
               Explore System
             </button>
           </motion.div>
-          </div>
+        </div>
       </div>
     </section>
   );
