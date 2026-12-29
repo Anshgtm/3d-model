@@ -7,7 +7,8 @@ import { GenerationSocketBridge } from "@/components/providers/AppProviders";
 
 export function ProtectedAppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isFullHeightRoute = pathname === "/workspace" || pathname === "/studio";
+  const isFullHeightRoute =
+    pathname === "/workspace" || pathname === "/studio" || pathname === "/studio/image-to-3d";
 
   return (
     <div
