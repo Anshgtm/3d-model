@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { CornerTicks } from "@/components/ui/corner-ticks";
+import { HeroShaderBackground } from "@/components/ui/hero-shader-background";
 import { MorphText } from "@/components/ui/morph-text";
 import { type SampleAsset } from "@/lib/sample-catalog";
 import { useWorkspaceStore } from "@/stores/workspace-store";
@@ -33,6 +34,7 @@ export function HeroSection55({ activeSample }: HeroSection55Props) {
 
   return (
     <section className="relative isolate overflow-hidden bg-transparent pointer-events-none">
+      <HeroShaderBackground />
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-12 pb-8 sm:px-6 sm:pt-14 sm:pb-12">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center pointer-events-auto">
           <h1 className="mx-auto w-full text-balance text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[78px] lg:leading-[1.03]">
