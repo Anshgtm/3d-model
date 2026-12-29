@@ -8,7 +8,6 @@ import { HeroSection55 } from "@/components/landing/HeroSection55";
 import { HeroStudioDock } from "@/components/landing/HeroStudioDock";
 import { Navbar } from "@/components/layout/Navbar";
 import { ScrollProgressBar, ScrollReveal } from "@/components/reactbits/ScrollReveal";
-import { KineticGrid } from "@/components/ui/kinetic-grid";
 import {
   CylinderCarousel,
   type CylinderCarouselImage,
@@ -43,8 +42,6 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen bg-black text-[#F5F5F5]">
       <ScrollProgressBar />
-      <KineticGrid />
-
       <div className="relative z-10 pointer-events-none">
         <Navbar variant="marketing" />
 
