@@ -1,0 +1,347 @@
+[
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Store",
+        "href": "/store",
+        "arrow": false
+      },
+      {
+        "label": "Pro",
+        "href": "/pro",
+        "arrow": false
+      },
+      {
+        "label": "Teams",
+        "href": "/teams",
+        "arrow": false
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing",
+        "arrow": false
+      },
+      {
+        "label": "Changelog",
+        "href": "/changelog",
+        "arrow": false
+      },
+      {
+        "label": "Browser Extension",
+        "href": "/browser-extension",
+        "arrow": false
+      },
+      {
+        "label": "Developers",
+        "href": "/developers",
+        "arrow": false
+      },
+      {
+        "label": "iOS",
+        "href": "/ios",
+        "arrow": false
+      },
+      {
+        "label": "Windows",
+        "href": "/windows",
+        "arrow": false
+      },
+      {
+        "label": "Raycast 2.0",
+        "href": "/new",
+        "arrow": false
+      },
+      {
+        "label": "API Docs",
+        "href": "https://developers.raycast.com",
+        "arrow": true
+      },
+      {
+        "label": "Manual",
+        "href": "/manual",
+        "arrow": true
+      },
+      {
+        "label": "Troubleshooting",
+        "href": "/troubleshooting",
+        "arrow": true
+      },
+      {
+        "label": "Raycast vs Alfred",
+        "href": "/raycast-vs-alfred",
+        "arrow": false
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq",
+        "arrow": false
+      }
+    ]
+  },
+  {
+    "title": "Core Features",
+    "links": [
+      {
+        "label": "Raycast AI",
+        "href": "/core-features/ai",
+        "arrow": false
+      },
+      {
+        "label": "Raycast Notes",
+        "href": "/core-features/notes",
+        "arrow": false
+      },
+      {
+        "label": "Raycast Focus",
+        "href": "/core-features/focus",
+        "arrow": false
+      },
+      {
+        "label": "Clipboard History",
+        "href": "/core-features/clipboard-history",
+        "arrow": false
+      },
+      {
+        "label": "Window Management",
+        "href": "/core-features/window-management",
+        "arrow": false
+      },
+      {
+        "label": "Snippets",
+        "href": "/core-features/snippets",
+        "arrow": false
+      },
+      {
+        "label": "File Search",
+        "href": "/core-features/file-search",
+        "arrow": false
+      },
+      {
+        "label": "Quicklinks",
+        "href": "/core-features/quicklinks",
+        "arrow": false
+      },
+      {
+        "label": "Calculator",
+        "href": "/core-features/calculator",
+        "arrow": false
+      },
+      {
+        "label": "Calendar",
+        "href": "/core-features/calendar",
+        "arrow": false
+      },
+      {
+        "label": "System",
+        "href": "/core-features/system",
+        "arrow": false
+      },
+      {
+        "label": "Emoji Picker",
+        "href": "/core-features/emoji-picker",
+        "arrow": false
+      }
+    ]
+  },
+  {
+    "title": "Top Extensions",
+    "links": [
+      {
+        "label": "Design Tools",
+        "href": "/store/category/design-tools",
+        "arrow": false
+      },
+      {
+        "label": "Developer Tools",
+        "href": "/store/category/developer-tools",
+        "arrow": false
+      },
+      {
+        "label": "Pomodoro Timer",
+        "href": "/store/category/pomodoro-timer",
+        "arrow": false
+      },
+      {
+        "label": "Productivity",
+        "href": "/store/category/productivity",
+        "arrow": false
+      },
+      {
+        "label": "Project Management",
+        "href": "/store/category/project-management",
+        "arrow": false
+      },
+      {
+        "label": "Time Management",
+        "href": "/store/category/time-management",
+        "arrow": false
+      },
+      {
+        "label": "Transcript",
+        "href": "/store/category/transcript",
+        "arrow": false
+      },
+      {
+        "label": "Translation",
+        "href": "/store/category/translation",
+        "arrow": false
+      },
+      {
+        "label": "Work From Home",
+        "href": "/store/category/work-from-home",
+        "arrow": false
+      },
+      {
+        "label": "AI",
+        "href": "/store/category/ai",
+        "arrow": false
+      }
+    ]
+  },
+  {
+    "title": "Company",
+    "links": [
+      {
+        "label": "Manifesto",
+        "href": "/why",
+        "arrow": false
+      },
+      {
+        "label": "Customers",
+        "href": "/customers",
+        "arrow": false
+      },
+      {
+        "label": "Careers",
+        "href": "/careers",
+        "arrow": false
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-of-service",
+        "arrow": false
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy",
+        "arrow": false
+      },
+      {
+        "label": "Acceptable Use Policy",
+        "href": "/aup",
+        "arrow": false
+      },
+      {
+        "label": "DPA",
+        "href": "/dpa",
+        "arrow": false
+      },
+      {
+        "label": "Trust Center",
+        "href": "https://trust.raycast.com",
+        "arrow": true
+      },
+      {
+        "label": "Press Kit",
+        "href": "/press",
+        "arrow": false
+      },
+      {
+        "label": "Contact",
+        "href": "/feedback",
+        "arrow": false
+      }
+    ]
+  },
+  {
+    "title": "Community",
+    "links": [
+      {
+        "label": "Community Stories",
+        "href": "/community-stories",
+        "arrow": false
+      },
+      {
+        "label": "Ambassadors",
+        "href": "/ambassadors",
+        "arrow": false
+      },
+      {
+        "label": "Slack",
+        "href": "/community",
+        "arrow": false
+      },
+      {
+        "label": "X/Twitter",
+        "href": "https://twitter.com/raycast",
+        "arrow": true
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/raycast",
+        "arrow": true
+      },
+      {
+        "label": "Dribbble",
+        "href": "https://www.dribbble.com/raycastapp",
+        "arrow": true
+      }
+    ]
+  },
+  {
+    "title": "By Raycast",
+    "links": [
+      {
+        "label": "Keyboard",
+        "href": "/keyboard",
+        "arrow": false
+      },
+      {
+        "label": "Glaze",
+        "href": "https://glaze.app",
+        "arrow": true
+      },
+      {
+        "label": "Explore Snippets",
+        "href": "https://ray.so/snippets",
+        "arrow": true
+      },
+      {
+        "label": "Explore Quicklinks",
+        "href": "https://ray.so/quicklinks",
+        "arrow": true
+      },
+      {
+        "label": "Prompts",
+        "href": "https://ray.so/prompts",
+        "arrow": true
+      },
+      {
+        "label": "Chat Presets",
+        "href": "https://ray.so/presets",
+        "arrow": true
+      },
+      {
+        "label": "ray.so",
+        "href": "https://www.ray.so",
+        "arrow": true
+      },
+      {
+        "label": "Icon Maker",
+        "href": "https://ray.so/icon",
+        "arrow": true
+      },
+      {
+        "label": "Merch",
+        "href": "https://merch.raycast.com",
+        "arrow": true
+      },
+      {
+        "label": "Wallpapers",
+        "href": "/wallpapers",
+        "arrow": false
+      }
+    ]
+  }
+]

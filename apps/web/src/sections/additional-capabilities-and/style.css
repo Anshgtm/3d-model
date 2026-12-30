@@ -1,0 +1,61 @@
+/* scoped-by-adapt-script */
+
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/22a9ef554278622bf4cfa5003c91c0086a4b568bcd7bc2b9660821d63113c8b9/assets/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+@keyframes additional-capabilities-and-progress{0%{transform:scaleX(0)}5%{transform:scaleX(.1)}100%{transform:scaleX(.95)}}
+
+@keyframes additional-capabilities-and-description-in{from{opacity:0;transform:scale(.95) translateY(12px)}to{opacity:1;transform:none}}
+
+@keyframes additional-capabilities-and-description-out{from{opacity:1}to{opacity:.01}}
+
+/* Restore browser defaults stripped by Tailwind preflight inside wrapper */
+:where(.additional-capabilities-and-root) :where(ol, ul) { list-style: revert; margin: revert; padding: revert; }
+:where(.additional-capabilities-and-root) :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, pre) { margin: revert; font-size: revert; font-weight: revert; }
+:where(.additional-capabilities-and-root) :where(img, svg, video, canvas) { max-width: revert; height: revert; }
+:where(.additional-capabilities-and-root) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.additional-capabilities-and-root { isolation: isolate; position: relative; }
+
+@scope (.additional-capabilities-and-root) {
+*{box-sizing:border-box}
+:scope{margin:0;background:#07080a;color:white;font-family:Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+.section{padding:224px 0}
+.showcase{max-width:1204px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.left{padding:0 24px;min-width:380px;flex:1;display:flex;flex-direction:column;gap:80px}
+.wall{max-width:400px;color:#434345;letter-spacing:.2px;font-size:24px;font-weight:500;line-height:1.6}
+.heading{color:#fff}
+.phrase{transition:color .3s;cursor:pointer}
+.phrase:hover{color:#9c9c9d}
+.phrase.active{color:#fff;text-shadow:0 0 20px #9aaaffA6}
+.phrase:focus-visible{outline:2px solid #9c9c9d;outline-offset:2px;border-radius:4px}
+.description-space{position:relative;height:112.4px}
+.description{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:311px;color:#9c9c9d;letter-spacing:.2px;font-size:14px;font-weight:500;line-height:1.6;animation:additional-capabilities-and-description-in .6s cubic-bezier(.4,0,.22,.96)}
+.description p{min-height:70px}
+.description a{text-decoration:underline}
+.badge{display:inline-flex;align-items:center;gap:8px;color:#fff;background:#1b1c1e;border-radius:6px;padding:2px 6px;line-height:1.6}
+.badge svg, .badge img{width:16px;height:16px}
+.right{flex:1;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start}
+.desktop-wrapper{border-radius:16px;box-shadow:-72px -50px 40px -60px rgba(var(--theme-color),.05);transition:box-shadow .2s ease-in-out}
+.desktop{width:553px;height:528px;padding:8px;background:rgba(var(--theme-color),.02);backdrop-filter:blur(2px);border-radius:16px;box-shadow:inset 1px 1px 0 rgba(var(--theme-color),.07),inset 0 .5px 0 #ffffff40;transition:box-shadow .2s ease-in-out;display:flex;transform:translate(0);mask-image:radial-gradient(94.75% 100% at 20.94% 22%,#d9d9d9 20%,#d9d9d900 76%)}
+.illustration{height:633px;width:auto;max-width:none;border-radius:9px;position:absolute;opacity:0}
+.illustration.selected{position:relative;opacity:1;z-index:1}
+.pagination{width:240px;height:8px;display:flex;align-items:center;margin:0 auto}
+.progress{width:100%;height:1px;position:relative;background:#452324;mask-image:radial-gradient(closest-side,#fff 90%,transparent)}
+.progress:after{content:'';position:absolute;inset:0;transform-origin:left center;background:linear-gradient(90deg,#452324,#eca5a7 93%,#581d27);animation:additional-capabilities-and-progress 5s linear forwards;animation-play-state:inherit}
+@media(max-width:719px){.section{padding:80px 24px}
+.showcase{flex-direction:column-reverse;gap:40px}
+.left{padding:0;min-width:0;flex-direction:column-reverse;gap:24px}
+.right{width:100%;align-items:center}
+.desktop-wrapper, .desktop{width:100%}
+.desktop{height:auto;aspect-ratio:1}
+.illustration{width:100%;height:auto}
+.wall{font-size:24px}
+.description-space{height:auto}
+.description p{display:none}
+.pagination{margin-top:-48px}
+.badge{margin-bottom:24px}}
+:scope{-webkit-font-smoothing:antialiased}
+.description.exiting{position:absolute;top:0;animation:additional-capabilities-and-description-out .3s forwards;pointer-events:none}
+}
+

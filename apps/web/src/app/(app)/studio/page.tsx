@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -347,7 +348,15 @@ function StudioContent() {
       <section className="flex flex-col justify-between gap-6 border-b border-white/10 bg-[#0A0B0E] p-5 sm:p-6 lg:w-[440px] lg:shrink-0 lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="space-y-6">
           <div className="space-y-1">
-            <h1 className="text-xl font-bold tracking-tight text-white">Create 3D Model</h1>
+            <div className="flex items-center justify-between gap-2">
+              <h1 className="text-xl font-bold tracking-tight text-white">Create 3D Model</h1>
+              <Link
+                href="/studio/image-to-3d"
+                className="text-[11px] font-medium text-[#A1A1AA] transition-colors hover:text-white"
+              >
+                Tripo Image-to-3D →
+              </Link>
+            </div>
             <p className="text-xs font-medium text-[#92978F]">
               Write a prompt or upload an image to generate a textured 3D model.
             </p>

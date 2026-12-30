@@ -39,6 +39,12 @@ const envSchema = z.object({
   S3_SECRET_ACCESS_KEY: z.string().default("minioadmin"),
   DEFAULT_USER_CREDITS: z.coerce.number().int().nonnegative().default(100),
   GENERATION_TIMEOUT_MS: z.coerce.number().int().positive().default(600000),
+  TRIPO_API_KEY: z.string().optional().default(""),
+  TRIPO_API_BASE_URL: z
+    .string()
+    .optional()
+    .transform((v) => (v && v.trim().length > 0 ? v.trim().replace(/\/+$/, "") : "https://openapi.tripo3d.ai/v3"))
+    .pipe(z.string().url()),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

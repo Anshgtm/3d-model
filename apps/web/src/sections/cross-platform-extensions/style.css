@@ -1,0 +1,52 @@
+/* scoped-by-adapt-script */
+
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/20c5453e0ed935fe79a8a27af3676a81322b396834acaa4b5d7cf274153febe9/assets/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+@font-face{font-family:GeistMono;src:url('https://assets.21st.dev/42nd/studio/20c5453e0ed935fe79a8a27af3676a81322b396834acaa4b5d7cf274153febe9/assets/geist.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+@keyframes cross-platform-extensions-apple-start{from{opacity:0}to{opacity:1}}
+
+@keyframes cross-platform-extensions-screen-start{0%{opacity:0}14%{opacity:1}18%,29%{opacity:0}32%{opacity:1}35%{opacity:0}49%,100%{opacity:1}}
+
+/* Restore browser defaults stripped by Tailwind preflight inside wrapper */
+:where(.cross-platform-extensions-root) :where(ol, ul) { list-style: revert; margin: revert; padding: revert; }
+:where(.cross-platform-extensions-root) :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, pre) { margin: revert; font-size: revert; font-weight: revert; }
+:where(.cross-platform-extensions-root) :where(img, svg, video, canvas) { max-width: revert; height: revert; }
+:where(.cross-platform-extensions-root) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.cross-platform-extensions-root { isolation: isolate; position: relative; }
+
+@scope (.cross-platform-extensions-root) {
+*{box-sizing:border-box}
+:scope{margin:0;background:#07080a;color:white}
+h1, p{margin:0}
+a{color:inherit;text-decoration:none}
+.cross-platform{--grid-width:min(calc(100vw - 60px),1065px);position:relative;display:grid;grid-template-columns:1fr calc(var(--grid-width) / 3 * 2 + 1px) calc(var(--grid-width) / 3) 1fr;gap:1px;overflow:hidden;padding:1px 0;background:#07080a}
+.cross-platform>div:not(.fade), .feature-link{box-shadow:0 0 0 1px #1b1c1e,inset 0 0 0 1px #07080a}
+.illustration{display:flex;align-items:center;justify-content:center;position:relative;padding:50px;background:radial-gradient(#2f3031 .5px,transparent 0) -8.5px -8.5px / 17px 17px;min-height:456px}
+.computer{width:100%;max-width:362px;line-height:0;box-shadow:none!important}
+.computer svg{display:block;width:100%;height:auto}
+.caption{position:absolute;top:0;left:0;padding:12px;background:#08090c;color:#6a6b6c;font:300 10px GeistMono,monospace;letter-spacing:.5px;font-feature-settings:'ss09'}
+.feature-link{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:24px;transition:background-color .15s;min-height:355px}
+.feature-link h1{font:500 24px/1.6 Inter,sans-serif;letter-spacing:.2px}
+.feature-link p{color:#6a6b6c;font:500 14px/1.6 GeistMono,monospace;letter-spacing:.3px}
+.arrow{width:16px;height:16px;align-self:flex-end;color:#6a6b6c;transition:color .3s,transform .3s}
+.feature-link:hover{background:#0c0d0f}
+.feature-link:hover .arrow{color:white;transform:translate(2px,-2px)}
+.feature-link:focus-visible{outline:1px solid #63a1ff;outline-offset:-3px}
+.fade{position:absolute;top:0;bottom:0;width:calc((100vw - var(--grid-width)) / 2);pointer-events:none}
+.fade.left{left:0;background:linear-gradient(to right,#07080a,transparent)}
+.fade.right{right:0;background:linear-gradient(to left,#07080a,transparent)}
+.appleLogo{opacity:0}
+.appleLogoActive{opacity:1;transition:opacity .5s .5s;animation:cross-platform-extensions-apple-start .5s .5s both}
+.screen{opacity:0}
+.screenActive{animation:cross-platform-extensions-screen-start 1.5s ease 1s forwards}
+@media(max-width:1199px) and (min-width:784px){.cross-platform{grid-template-columns:1fr calc(var(--grid-width) / 2) calc(var(--grid-width) / 2) 1fr}}
+@media(max-width:783px){.cross-platform{grid-template-columns:29px minmax(0,1fr) 29px;gap:1px}
+.illustration{grid-column:2;grid-row:1;min-height:0}
+.feature-link{grid-column:2;grid-row:2;min-height:300px}
+.edge:first-child{grid-column:1;grid-row:1 / 3}
+.edge:nth-of-type(3){grid-column:3;grid-row:1 / 3}
+.fade{width:30px}}
+:scope{-webkit-font-smoothing:antialiased;font-feature-settings:'calt','kern','liga','ss03'}
+}
+

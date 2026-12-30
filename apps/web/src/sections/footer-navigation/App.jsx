@@ -1,0 +1,4 @@
+"use client";
+import navigation from './navigation.json';
+function ExternalArrow(){return <svg className="external-arrow" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M6.25 3.75h6m0 0v6m0-6-8.5 8.5"/></svg>}
+export default function App(){return <footer className="footer-navigation"><img className="cube" src="https://assets.21st.dev/42nd/studio/b8c4b4fa62b16244e22c0cad8e48689d9cad649e151398a025a5d4b7b65887de/cube.webp" alt=""/><div className="footer-surface"><nav className="footer-links" aria-label="Footer navigation">{navigation.map(group=><div className="link-group" key={group.title}><h2>{group.title}</h2><div className="group-links">{group.links.map(link=><a key={link.label} href={new URL(link.href,'https://www.raycast.com').href}>{link.label}{link.arrow&&<ExternalArrow/>}</a>)}</div></div>)}</nav></div></footer>}

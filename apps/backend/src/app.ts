@@ -12,6 +12,7 @@ import { generationsRouter } from "./routes/generationsRoutes.js";
 import { modelsRouter } from "./routes/modelsRoutes.js";
 import { projectsRouter } from "./routes/projectsRoutes.js";
 import { providersRouter } from "./routes/providersRoutes.js";
+import { tripoRouter } from "./routes/tripoRoutes.js";
 import { uploadsRouter } from "./routes/uploadsRoutes.js";
 
 export function createApp(): Express {
@@ -50,6 +51,7 @@ export function createApp(): Express {
   });
 
   app.use("/api/providers", providersRouter);
+  app.use("/api/tripo", tripoRouter);
   app.use("/api/uploads", uploadsRouter);
   app.use("/api/projects", projectsRouter);
   app.use("/api/generations", generationsRouter);
